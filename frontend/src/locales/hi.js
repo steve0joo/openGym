@@ -5910,7 +5910,6 @@ export default {
   "Research it": "रिसर्च करें",
   "Sure": "पक्का",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "कोच मशीन खोजकर बताता है कि हर ग्रिप कौन-सी मांसपेशियों पर काम करती है। सिर्फ़ यहाँ लिखी बात भेजी जाती है, आपकी ट्रेनिंग नहीं।",
-  "The answer waits here and in the Coach.": "जवाब यहाँ और कोच में आपका इंतज़ार करेगा।",
   "The demo can’t research machines.": "डेमो मशीनें रिसर्च नहीं कर सकता।",
   "What is it? (e.g. seated chest press)": "यह क्या है? (जैसे बैठकर चेस्ट प्रेस)",
   "the Coach finds which muscles each grip works": "कोच पता लगाता है कि हर ग्रिप कौन-सी मांसपेशियों पर काम करती है",
@@ -5926,5 +5925,9 @@ export default {
   "This is it": "यही है",
   "Search for photos": "फ़ोटो खोजें",
   "See more photos": "और फ़ोटो देखें",
+  "Machine research is ready.": "मशीन की जानकारी तैयार है।",
+  "Machine research didn’t finish.": "मशीन की जानकारी पूरी नहीं हो सकी।",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "आप इसे बंद करके ऐप इस्तेमाल करते रह सकते हैं। तैयार होने पर हम बताएँगे।",
+  "Keep using the app": "ऐप इस्तेमाल करते रहें",
   "See it on the product page": "प्रोडक्ट पेज पर देखें",
 }

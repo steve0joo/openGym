@@ -129,6 +129,17 @@ describe('GearSheet', () => {
     expect(names[1].textContent).toBe('Pec deck')
   })
 
+  it('can be closed while the research runs, to keep using the app', () => {
+    mocks.pending = null
+    mocks.job = { id: 'j1', kind: 'gear' }
+    const close = vi.fn()
+    render(<GearSheet close={close} />)
+    expect(host.textContent).toContain('keep using the app')
+    click(button('Keep using the app'))
+    expect(close).toHaveBeenCalled()
+    mocks.job = null
+  })
+
   it('takes no photo path that is not this server\'s', async () => {
     const { photoSources } = await import('./GearSheet.jsx')
     expect(photoSources({ photo: 'https://evil.example/x.jpg' })).toEqual([])

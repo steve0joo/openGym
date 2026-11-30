@@ -5910,7 +5910,6 @@ export default {
   "Research it": "조사하기",
   "Sure": "확실함",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "코치가 기구를 찾아보고 그립마다 어떤 근육을 쓰는지 알려 줍니다. 여기 적은 내용만 보내고, 운동 기록은 보내지 않습니다.",
-  "The answer waits here and in the Coach.": "답은 여기와 코치 화면에서 기다립니다.",
   "The demo can’t research machines.": "데모에서는 기구를 조사할 수 없습니다.",
   "What is it? (e.g. seated chest press)": "어떤 기구인가요? (예: 시티드 체스트 프레스)",
   "the Coach finds which muscles each grip works": "그립마다 어떤 근육을 쓰는지 코치가 찾아 줍니다",
@@ -5926,5 +5925,9 @@ export default {
   "This is it": "이 기구예요",
   "Search for photos": "사진 검색하기",
   "See more photos": "사진 더 보기",
+  "Machine research is ready.": "기구 조사가 끝났어요.",
+  "Machine research didn’t finish.": "기구 조사를 마치지 못했어요.",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "이 화면을 닫고 앱을 계속 써도 돼요. 끝나면 알려 드릴게요.",
+  "Keep using the app": "앱 계속 쓰기",
   "See it on the product page": "제품 페이지에서 보기",
 }

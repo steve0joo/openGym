@@ -5957,7 +5957,6 @@ export default {
   "Research it": "Undersök",
   "Sure": "Säker",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Coachen letar upp maskinen och säger vilka muskler varje grepp tränar. Bara det du skriver här skickas, inte din träning.",
-  "The answer waits here and in the Coach.": "Svaret väntar här och i Coachen.",
   "The demo can’t research machines.": "Demon kan inte undersöka maskiner.",
   "What is it? (e.g. seated chest press)": "Vad är det? (t.ex. sittande bröstpress)",
   "the Coach finds which muscles each grip works": "Coachen tar reda på vilka muskler varje grepp tränar",
@@ -5973,5 +5972,9 @@ export default {
   "This is it": "Det är den",
   "Search for photos": "Sök efter bilder",
   "See more photos": "Se fler bilder",
+  "Machine research is ready.": "Maskinundersökningen är klar.",
+  "Machine research didn’t finish.": "Maskinundersökningen blev inte klar.",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "Du kan stänga detta och fortsätta använda appen. Vi säger till när den är klar.",
+  "Keep using the app": "Fortsätt använda appen",
   "See it on the product page": "Se den på produktsidan",
 }

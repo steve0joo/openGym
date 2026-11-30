@@ -5876,7 +5876,6 @@ export default {
   "Research it": "Prozkoumat",
   "Sure": "Jisté",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Trenér stroj vyhledá a řekne, které svaly který úchop zapojuje. Posílá se jen to, co sem napíšeš, ne tvůj trénink.",
-  "The answer waits here and in the Coach.": "Odpověď počká tady a u Trenéra.",
   "The demo can’t research machines.": "Demo nemůže zkoumat stroje.",
   "What is it? (e.g. seated chest press)": "Co to je? (např. tlaky na hrudník vsedě)",
   "the Coach finds which muscles each grip works": "Trenér zjistí, které svaly který úchop zapojuje",
@@ -5892,5 +5891,9 @@ export default {
   "This is it": "To je on",
   "Search for photos": "Hledat fotky",
   "See more photos": "Zobrazit další fotky",
+  "Machine research is ready.": "Průzkum stroje je hotový.",
+  "Machine research didn’t finish.": "Průzkum stroje se nedokončil.",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "Můžete to zavřít a dál používat aplikaci. Až bude hotovo, dáme vědět.",
+  "Keep using the app": "Pokračovat v aplikaci",
   "See it on the product page": "Zobrazit na stránce produktu",
 }

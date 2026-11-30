@@ -5921,7 +5921,6 @@ export default {
   "Research it": "ค้นคว้า",
   "Sure": "แน่ใจ",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "โค้ชจะค้นหาเครื่องและบอกว่าแต่ละท่าจับใช้กล้ามเนื้อใด ส่งไปเฉพาะสิ่งที่คุณเขียนที่นี่ ไม่ส่งข้อมูลการฝึกของคุณ",
-  "The answer waits here and in the Coach.": "คำตอบจะรออยู่ที่นี่และในโค้ช",
   "The demo can’t research machines.": "เดโมค้นคว้าเครื่องไม่ได้",
   "What is it? (e.g. seated chest press)": "เครื่องอะไร (เช่น เชสต์เพรสแบบนั่ง)",
   "the Coach finds which muscles each grip works": "โค้ชหาว่าแต่ละท่าจับใช้กล้ามเนื้อใด",
@@ -5937,5 +5936,9 @@ export default {
   "This is it": "เครื่องนี้แหละ",
   "Search for photos": "ค้นหารูปภาพ",
   "See more photos": "ดูรูปภาพเพิ่มเติม",
+  "Machine research is ready.": "ค้นข้อมูลเครื่องเสร็จแล้ว",
+  "Machine research didn’t finish.": "ค้นข้อมูลเครื่องไม่สำเร็จ",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "ปิดหน้านี้แล้วใช้แอปต่อได้เลย เสร็จแล้วเราจะแจ้ง",
+  "Keep using the app": "ใช้แอปต่อ",
   "See it on the product page": "ดูในหน้าสินค้า",
 }

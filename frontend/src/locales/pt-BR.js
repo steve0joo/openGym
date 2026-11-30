@@ -4330,7 +4330,6 @@ export const PT_BR_OVERRIDES = {
   "Grips you use, separated by commas (optional)": "Pegadas que você usa, separadas por vírgulas (opcional)",
   "Looking the machine up…": "Procurando a máquina…",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "O Coach procura a máquina e diz quais músculos cada pegada trabalha. Só é enviado o que você escreve aqui, não o seu treino.",
-  "The answer waits here and in the Coach.": "A resposta fica esperando aqui e no Coach.",
   "What is it? (e.g. seated chest press)": "O que é? (ex.: supino sentado na máquina)",
   "the Coach finds which muscles each grip works": "o Coach descobre quais músculos cada pegada trabalha",
   "Fairly sure": "Bem certo",
@@ -4340,6 +4339,8 @@ export const PT_BR_OVERRIDES = {
   "Muscles by grip": "Músculos por pegada",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "O mesmo nome pode ser máquinas diferentes que trabalham músculos diferentes. Escolha a da sua academia.",
   "Machines named “{0}”": "Máquinas chamadas “{0}”",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "Você pode fechar isto e continuar usando o app. Avisaremos quando estiver pronta.",
+  "Keep using the app": "Continuar usando o app",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

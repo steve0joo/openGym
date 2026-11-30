@@ -5875,7 +5875,6 @@ export default {
   "Research it": "Riset",
   "Sure": "Yakin",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Coach mencari mesin itu dan memberi tahu otot mana yang dilatih tiap grip. Hanya yang kamu tulis di sini yang dikirim, bukan latihanmu.",
-  "The answer waits here and in the Coach.": "Jawabannya menunggu di sini dan di Coach.",
   "The demo can’t research machines.": "Demo tidak bisa meriset mesin.",
   "What is it? (e.g. seated chest press)": "Mesin apa ini? (mis. chest press duduk)",
   "the Coach finds which muscles each grip works": "Coach mencari tahu otot mana yang dilatih tiap grip",
@@ -5891,5 +5890,9 @@ export default {
   "This is it": "Ini dia",
   "Search for photos": "Cari foto",
   "See more photos": "Lihat foto lainnya",
+  "Machine research is ready.": "Riset alat sudah siap.",
+  "Machine research didn’t finish.": "Riset alat tidak selesai.",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "Kamu bisa menutup ini dan tetap memakai aplikasi. Kami kabari saat sudah siap.",
+  "Keep using the app": "Lanjut pakai aplikasi",
   "See it on the product page": "Lihat di halaman produk",
 }

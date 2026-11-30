@@ -5965,7 +5965,6 @@ export default {
   "Research it": "ابحث",
   "Sure": "متأكد",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "يبحث المدرب عن الجهاز ويخبرك بالعضلات التي تعمل مع كل قبضة. يُرسل فقط ما تكتبه هنا، وليس تمارينك.",
-  "The answer waits here and in the Coach.": "ينتظرك الرد هنا وفي المدرب.",
   "The demo can’t research machines.": "لا يمكن للعرض التجريبي البحث عن الأجهزة.",
   "What is it? (e.g. seated chest press)": "ما هو؟ (مثلاً: ضغط الصدر جالساً)",
   "the Coach finds which muscles each grip works": "يكتشف المدرب العضلات التي تعمل مع كل قبضة",
@@ -5981,5 +5980,9 @@ export default {
   "This is it": "هذا هو",
   "Search for photos": "البحث عن صور",
   "See more photos": "عرض المزيد من الصور",
+  "Machine research is ready.": "اكتمل البحث عن الجهاز.",
+  "Machine research didn’t finish.": "لم يكتمل البحث عن الجهاز.",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "يمكنك إغلاق هذا ومتابعة استخدام التطبيق. سنخبرك عندما يجهز.",
+  "Keep using the app": "متابعة استخدام التطبيق",
   "See it on the product page": "عرضه في صفحة المنتج",
 }

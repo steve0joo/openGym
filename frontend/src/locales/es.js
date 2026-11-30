@@ -5910,7 +5910,6 @@ export default {
   "Research it": "Investigar",
   "Sure": "Seguro",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "El Coach busca la máquina y dice qué músculos trabaja cada agarre. Solo se envía lo que escribas aquí, no tu entrenamiento.",
-  "The answer waits here and in the Coach.": "La respuesta te espera aquí y en el Coach.",
   "The demo can’t research machines.": "La demo no puede investigar máquinas.",
   "What is it? (e.g. seated chest press)": "¿Qué es? (p. ej., press de pecho sentado)",
   "the Coach finds which muscles each grip works": "el Coach averigua qué músculos trabaja cada agarre",
@@ -5926,5 +5925,9 @@ export default {
   "This is it": "Es esta",
   "Search for photos": "Buscar fotos",
   "See more photos": "Ver más fotos",
+  "Machine research is ready.": "La investigación de la máquina está lista.",
+  "Machine research didn’t finish.": "La investigación de la máquina no terminó.",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "Puedes cerrar esto y seguir usando la app. Te avisaremos cuando esté lista.",
+  "Keep using the app": "Seguir usando la app",
   "See it on the product page": "Ver en la página del producto",
 }

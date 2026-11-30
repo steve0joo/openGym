@@ -5910,7 +5910,6 @@ export default {
   "Research it": "Rechercher",
   "Sure": "Sûr",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Le Coach cherche la machine et indique quels muscles chaque prise sollicite. Seul ce que tu écris ici est envoyé, pas ton entraînement.",
-  "The answer waits here and in the Coach.": "La réponse t’attend ici et dans le Coach.",
   "The demo can’t research machines.": "La démo ne peut pas rechercher de machines.",
   "What is it? (e.g. seated chest press)": "Qu’est-ce que c’est ? (ex. : presse pectorale assise)",
   "the Coach finds which muscles each grip works": "le Coach trouve quels muscles chaque prise sollicite",
@@ -5926,5 +5925,9 @@ export default {
   "This is it": "C’est celle-ci",
   "Search for photos": "Chercher des photos",
   "See more photos": "Voir plus de photos",
+  "Machine research is ready.": "La recherche sur la machine est prête.",
+  "Machine research didn’t finish.": "La recherche sur la machine n’a pas abouti.",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "Vous pouvez fermer ceci et continuer à utiliser l’app. Nous vous préviendrons quand ce sera prêt.",
+  "Keep using the app": "Continuer dans l’app",
   "See it on the product page": "Voir sur la page du produit",
 }

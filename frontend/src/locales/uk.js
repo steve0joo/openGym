@@ -5907,7 +5907,6 @@ export default {
   "Research it": "Дослідити",
   "Sure": "Впевнено",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Тренер знайде тренажер і скаже, які м’язи працюють за кожного хвату. Надсилається лише те, що ти тут напишеш, без твоїх тренувань.",
-  "The answer waits here and in the Coach.": "Відповідь чекатиме тут і в розділі тренера.",
   "The demo can’t research machines.": "Демо не може досліджувати тренажери.",
   "What is it? (e.g. seated chest press)": "Що це? (наприклад, жим від грудей сидячи)",
   "the Coach finds which muscles each grip works": "Тренер з’ясує, які м’язи працюють за кожного хвату",
@@ -5923,5 +5922,9 @@ export default {
   "This is it": "Це він",
   "Search for photos": "Знайти фото",
   "See more photos": "Більше фото",
+  "Machine research is ready.": "Пошук тренажера готовий.",
+  "Machine research didn’t finish.": "Пошук тренажера не завершився.",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "Можна закрити це й користуватися застосунком. Ми повідомимо, коли буде готово.",
+  "Keep using the app": "Продовжити в застосунку",
   "See it on the product page": "Відкрити сторінку товару",
 }

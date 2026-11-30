@@ -5903,7 +5903,6 @@ export default {
   "Research it": "開始研究",
   "Sure": "確定",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "教練會查詢這台器材，並告訴你每種握法練到哪些肌肉。只會傳送你在這裡填寫的內容，不會傳送你的訓練紀錄。",
-  "The answer waits here and in the Coach.": "答案會在這裡和教練頁面等你。",
   "The demo can’t research machines.": "示範版無法研究器材。",
   "What is it? (e.g. seated chest press)": "這是什麼器材？（例如：坐姿推胸）",
   "the Coach finds which muscles each grip works": "教練會找出每種握法練到哪些肌肉",
@@ -5919,5 +5918,9 @@ export default {
   "This is it": "就是這台",
   "Search for photos": "搜尋圖片",
   "See more photos": "查看更多圖片",
+  "Machine research is ready.": "器材調查已完成。",
+  "Machine research didn’t finish.": "器材調查未能完成。",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "你可以關閉這裡繼續使用 App，完成後會通知你。",
+  "Keep using the app": "繼續使用 App",
   "See it on the product page": "在產品頁面查看",
 }

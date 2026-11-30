@@ -5876,7 +5876,6 @@ export default {
   "Research it": "بررسی کن",
   "Sure": "مطمئن",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "مربی دستگاه را جست‌وجو می‌کند و می‌گوید هر گریپ کدام عضلات را درگیر می‌کند. فقط چیزی که اینجا می‌نویسی فرستاده می‌شود، نه تمرین‌هایت.",
-  "The answer waits here and in the Coach.": "پاسخ اینجا و در بخش مربی منتظرت است.",
   "The demo can’t research machines.": "نسخهٔ نمایشی نمی‌تواند دستگاه‌ها را بررسی کند.",
   "What is it? (e.g. seated chest press)": "این چیست؟ (مثلاً پرس سینه نشسته)",
   "the Coach finds which muscles each grip works": "مربی پیدا می‌کند هر گریپ کدام عضلات را درگیر می‌کند",
@@ -5892,5 +5891,9 @@ export default {
   "This is it": "همین است",
   "Search for photos": "جست‌وجوی عکس",
   "See more photos": "دیدن عکس‌های بیشتر",
+  "Machine research is ready.": "بررسی دستگاه آماده است.",
+  "Machine research didn’t finish.": "بررسی دستگاه تمام نشد.",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "می‌توانید این را ببندید و از برنامه استفاده کنید. وقتی آماده شد خبرتان می‌کنیم.",
+  "Keep using the app": "ادامهٔ استفاده از برنامه",
   "See it on the product page": "دیدن در صفحهٔ محصول",
 }

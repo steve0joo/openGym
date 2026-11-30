@@ -5876,7 +5876,6 @@ export default {
   "Research it": "Tìm hiểu",
   "Sure": "Chắc chắn",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Coach tìm máy và cho biết mỗi kiểu nắm tác động cơ nào. Chỉ những gì bạn ghi ở đây được gửi đi, không gửi buổi tập của bạn.",
-  "The answer waits here and in the Coach.": "Câu trả lời chờ ở đây và trong Coach.",
   "The demo can’t research machines.": "Bản demo không thể tìm hiểu máy.",
   "What is it? (e.g. seated chest press)": "Đây là máy gì? (vd: đẩy ngực ngồi)",
   "the Coach finds which muscles each grip works": "Coach tìm xem mỗi kiểu nắm tác động cơ nào",
@@ -5892,5 +5891,9 @@ export default {
   "This is it": "Chính là máy này",
   "Search for photos": "Tìm ảnh",
   "See more photos": "Xem thêm ảnh",
+  "Machine research is ready.": "Đã tìm hiểu xong máy tập.",
+  "Machine research didn’t finish.": "Chưa tìm hiểu xong máy tập.",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "Bạn có thể đóng mục này và dùng ứng dụng tiếp. Xong chúng tôi sẽ báo.",
+  "Keep using the app": "Tiếp tục dùng ứng dụng",
   "See it on the product page": "Xem trên trang sản phẩm",
 }

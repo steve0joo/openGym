@@ -5910,7 +5910,6 @@ export default {
   "Research it": "Araştır",
   "Sure": "Emin",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Koç makineyi araştırır ve her tutuşun hangi kasları çalıştırdığını söyler. Yalnızca buraya yazdıkların gönderilir, antrenmanların değil.",
-  "The answer waits here and in the Coach.": "Yanıt burada ve Koç’ta bekler.",
   "The demo can’t research machines.": "Demo makine araştıramaz.",
   "What is it? (e.g. seated chest press)": "Bu ne? (örn. oturarak göğüs press)",
   "the Coach finds which muscles each grip works": "Koç her tutuşun hangi kasları çalıştırdığını bulur",
@@ -5926,5 +5925,9 @@ export default {
   "This is it": "Bu",
   "Search for photos": "Fotoğraf ara",
   "See more photos": "Daha fazla fotoğraf gör",
+  "Machine research is ready.": "Makine araştırması hazır.",
+  "Machine research didn’t finish.": "Makine araştırması tamamlanamadı.",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "Bunu kapatıp uygulamayı kullanmaya devam edebilirsin. Hazır olunca haber vereceğiz.",
+  "Keep using the app": "Uygulamayı kullanmaya devam et",
   "See it on the product page": "Ürün sayfasında gör",
 }

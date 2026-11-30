@@ -5906,7 +5906,6 @@ export default {
   "Research it": "Ištirti",
   "Sure": "Tikra",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Treneris suranda treniruoklį ir pasako, kuriuos raumenis dirba kiekvienas suėmimas. Siunčiama tik tai, ką čia įrašai, ne tavo treniruotės.",
-  "The answer waits here and in the Coach.": "Atsakymas lauks čia ir Trenerio skiltyje.",
   "The demo can’t research machines.": "Demonstracinė versija negali tirti treniruoklių.",
   "What is it? (e.g. seated chest press)": "Kas tai? (pvz., sėdimas krūtinės spaudimas)",
   "the Coach finds which muscles each grip works": "Treneris išsiaiškina, kuriuos raumenis dirba kiekvienas suėmimas",
@@ -5922,5 +5921,9 @@ export default {
   "This is it": "Tai šis",
   "Search for photos": "Ieškoti nuotraukų",
   "See more photos": "Daugiau nuotraukų",
+  "Machine research is ready.": "Treniruoklio paieška baigta.",
+  "Machine research didn’t finish.": "Treniruoklio paieška nebaigta.",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "Galite tai uždaryti ir toliau naudotis programėle. Pranešime, kai bus paruošta.",
+  "Keep using the app": "Toliau naudotis programėle",
   "See it on the product page": "Žiūrėti produkto puslapyje",
 }

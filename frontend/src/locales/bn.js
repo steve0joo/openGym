@@ -5989,7 +5989,6 @@ export default {
   "Research it": "গবেষণা করুন",
   "Sure": "নিশ্চিত",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "কোচ মেশিনটি খুঁজে বলে প্রতিটি গ্রিপ কোন পেশিতে কাজ করে। শুধু এখানে যা লেখেন তা-ই পাঠানো হয়, আপনার ট্রেনিং নয়।",
-  "The answer waits here and in the Coach.": "উত্তর এখানে এবং কোচে অপেক্ষা করবে।",
   "The demo can’t research machines.": "ডেমো মেশিন গবেষণা করতে পারে না।",
   "What is it? (e.g. seated chest press)": "এটি কী? (যেমন বসে চেস্ট প্রেস)",
   "the Coach finds which muscles each grip works": "কোচ খুঁজে বের করে প্রতিটি গ্রিপ কোন পেশিতে কাজ করে",
@@ -6005,5 +6004,9 @@ export default {
   "This is it": "এটাই",
   "Search for photos": "ছবি খুঁজুন",
   "See more photos": "আরও ছবি দেখুন",
+  "Machine research is ready.": "মেশিনের খোঁজ তৈরি।",
+  "Machine research didn’t finish.": "মেশিনের খোঁজ শেষ হয়নি।",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "এটি বন্ধ করে অ্যাপ ব্যবহার চালিয়ে যেতে পারেন। তৈরি হলে আমরা জানাব।",
+  "Keep using the app": "অ্যাপ ব্যবহার চালিয়ে যান",
   "See it on the product page": "পণ্যের পেজে দেখুন",
 }

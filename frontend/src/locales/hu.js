@@ -5913,7 +5913,6 @@ export default {
   "Research it": "Kutatás",
   "Sure": "Biztos",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Az Edző megkeresi a gépet, és megmondja, melyik fogás mely izmokat dolgoztatja. Csak az megy el, amit itt megadsz, az edzéseid nem.",
-  "The answer waits here and in the Coach.": "A válasz itt és az Edzőnél vár.",
   "The demo can’t research machines.": "A demó nem tud gépeket kutatni.",
   "What is it? (e.g. seated chest press)": "Mi ez? (pl. ülő mellnyomó gép)",
   "the Coach finds which muscles each grip works": "az Edző kideríti, melyik fogás mely izmokat dolgoztatja",
@@ -5929,5 +5928,9 @@ export default {
   "This is it": "Ez az",
   "Search for photos": "Fotók keresése",
   "See more photos": "További fotók",
+  "Machine research is ready.": "A gép utánanézése kész.",
+  "Machine research didn’t finish.": "A gép utánanézése nem fejeződött be.",
+  "You can close this and keep using the app. We’ll let you know when it’s ready.": "Bezárhatod, és közben használhatod az appot. Szólunk, ha kész.",
+  "Keep using the app": "Az app használata közben",
   "See it on the product page": "Megtekintés a termékoldalon",
 }

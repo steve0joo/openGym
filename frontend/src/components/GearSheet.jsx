@@ -20,6 +20,7 @@ import { MUSCLE_NAME, inMuscleOrder } from '../lib/muscles.js'
 import { saveGear } from '../lib/gear.js'
 import { useCoachStatus, requestGear, resolvePending, jobErrorText, isDeclined } from '../lib/coach-api.js'
 import { publicUrl } from '../lib/api.js'
+import { watchGear, sheetOpened } from '../lib/gear-watch.js'
 import { Sources } from './CoachActions.jsx'
 import Icon from './Icon.jsx'
 import { Button, Check, Segmented, TextField } from './ui.jsx'
@@ -222,6 +223,8 @@ export default function GearSheet({ initial = '', onSaved, close }) {
   const mine = pending?.kind === 'gear' && !again ? pending : null
   const ended = sent && !job && !mine && last?.id && last.id === sent
   useEffect(() => { if (sent && !job) refresh() }, [sent, !!job])
+  // While this sheet is up it shows the outcome itself; once it is closed, the watch's toast does.
+  useEffect(() => sheetOpened(), [])
 
   const send = async () => {
     if (!name.trim() || busy) return
@@ -231,6 +234,7 @@ export default function GearSheet({ initial = '', onSaved, close }) {
       const r = await requestGear({ name: name.trim(), brand: brand.trim(), model: model.trim(), grips: list, note: note.trim() })
       setAgain(false)
       setSent(r?.job?.id || 'started')
+      watchGear(r?.job?.id || null)
       refresh()
     } catch (e) {
       if (!isDeclined(e)) setError(e?.data?.code ? jobErrorText(e.data.code) : (e?.message || t('Something went wrong on the server.')))
@@ -248,7 +252,8 @@ export default function GearSheet({ initial = '', onSaved, close }) {
     {job || (sent && !ended)
       ? <div className="adapt-wait" role="status">
         <div className="bub typing"><i /><i /><i /></div>
-        <p className="small dim">{t('Looking the machine up…')} {t('The answer waits here and in the Coach.')}</p>
+        <p className="small dim">{t('Looking the machine up…')} {t('You can close this and keep using the app. We’ll let you know when it’s ready.')}</p>
+        <Button onClick={close}>{t('Keep using the app')}</Button>
       </div>
       : ended
         ? <div className="adapt-ended">
