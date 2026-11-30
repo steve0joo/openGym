@@ -5922,5 +5922,6 @@ export default {
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Під однією назвою бувають різні тренажери, що навантажують різні м’язи. Обери той, що у твоїй залі.",
   "This is it": "Це він",
   "Search for photos": "Знайти фото",
+  "See more photos": "Більше фото",
   "See it on the product page": "Відкрити сторінку товару",
 }

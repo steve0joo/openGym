@@ -5,10 +5,16 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { previewImageOf, pageFor, createGearPhotos, guardedGet, PHOTO_HASH_RE } from '../coach/gear-photos.js';
+import { previewImageOf, pageFor, createGearPhotos, guardedGet, PHOTO_HASH_RE, looksLikeLogo, imageSize, photoShaped, pageMentions } from '../coach/gear-photos.js';
 
-// A real PNG header plus padding: enough for the sniff and the minimum size.
-const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(400, 1)]);
+// A PNG header with its size, plus padding: enough for the sniff, the size and the minimum bytes.
+const png = (w, h, fill = 1) => {
+  const ihdr = Buffer.alloc(25);
+  ihdr.writeUInt32BE(13, 0); ihdr.write('IHDR', 4, 'latin1'); ihdr.writeUInt32BE(w, 8); ihdr.writeUInt32BE(h, 12);
+  return Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), ihdr, Buffer.alloc(400, fill)]);
+};
+const PNG = png(800, 600);
+const PAGE = img => Buffer.from(`<meta property="og:image" content="${img}"><h1>Advanced pec deck fly NT-A-PFRD</h1>`);
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'gear-photos-'));
 const quiet = { warn() {} };
 
@@ -39,12 +45,12 @@ test('keeps the image under its hash, fills in photo and page, and serves it bac
   const calls = [];
   const get = async (url) => {
     calls.push(url);
-    if (url === 'https://maker.example/p') return { status: 200, type: 'text/html; charset=utf-8', body: Buffer.from('<meta property="og:image" content="/pec.png">'), url };
+    if (url === 'https://maker.example/p') return { status: 200, type: 'text/html; charset=utf-8', body: PAGE('/pec.png'), url };
     if (url === 'https://maker.example/pec.png') return { status: 200, type: 'image/png', body: PNG, url };
     return { status: 404, type: '', body: Buffer.alloc(0), url };
   };
   const g = createGearPhotos({ dir, get, log: quiet });
-  const out = await g.attach({ candidates: [{ machine: { name: 'Pec deck', page: 'https://maker.example/p' } }, { machine: { name: 'Other' } }], sources: [] });
+  const out = await g.attach({ candidates: [{ machine: { name: 'Pec deck', model: 'NT-A-PFRD', page: 'https://maker.example/p' } }, { machine: { name: 'Other' } }], sources: [] });
   const photo = out.candidates[0].machine.photo;
   assert.match(photo, /^\/api\/coach\/gear\/photo\/[0-9a-f]{64}$/);
   assert.equal(out.candidates[1].machine.photo, undefined);
@@ -58,7 +64,7 @@ test('keeps the image under its hash, fills in photo and page, and serves it bac
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test('tries the Coach\'s own address first, and fills in a page it found', async () => {
+test('falls back to the Coach\'s own address, and fills in a page it found', async () => {
   const dir = tmp();
   const get = async (url) => url === 'https://cdn.example/a.png'
     ? { status: 200, type: 'image/png', body: PNG, url }
@@ -84,6 +90,59 @@ test('keeps nothing that is not really an image, and never throws', async () => 
     assert.equal(out.candidates[0].machine.photo, undefined);
   }
   assert.deepEqual(fs.existsSync(dir) ? fs.readdirSync(dir) : [], []);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('reads logo, banner and stand-in addresses as no photo', () => {
+  for (const u of ['https://s.example/img/logo.png', 'https://s.example/common/og_default.jpg', 'https://s.example/web/upload/ci/main.png', 'https://s.example/a/banner_01.jpg', 'https://s.example/no-image.gif', 'https://s.example/kakao_share.png']) assert.equal(looksLikeLogo(u), true, u);
+  for (const u of ['https://s.example/goods/NT-A-PFRD_1.jpg', 'https://s.example/product/pec-deck/main.webp', 'https://s.example/silicone-grip.jpg']) assert.equal(looksLikeLogo(u), false, u);
+});
+
+test('reads the size of a photo, and keeps only photo shapes', () => {
+  assert.deepEqual(imageSize(png(800, 600)), { w: 800, h: 600 });
+  const jpeg = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x04, 0, 0, 0xff, 0xc0, 0x00, 0x11, 0x08, 0x02, 0x58, 0x03, 0x20]), Buffer.alloc(30)]);
+  assert.deepEqual(imageSize(jpeg), { w: 800, h: 600 });
+  assert.equal(photoShaped({ w: 800, h: 600 }), true);
+  assert.equal(photoShaped({ w: 1200, h: 630 }), true);
+  assert.equal(photoShaped({ w: 900, h: 200 }), false);   // a logo strip
+  assert.equal(photoShaped({ w: 120, h: 120 }), false);   // an icon
+  assert.equal(photoShaped(null), false);
+});
+
+test('a page counts only when it mentions the machine', () => {
+  assert.equal(pageMentions('<h1>뉴텍 어드반스 펙덱 플라이</h1>', { name: '어드반스 펙덱 플라이' }), true);
+  assert.equal(pageMentions('<p>model: NT A PFRD</p>', { name: 'x', model: 'NT-A-PFRD' }), true);
+  assert.equal(pageMentions('<title>Smart Sports</title><script>var m="NT-A-PFRD"</script>', { name: 'Pec', model: 'NT-A-PFRD' }), false);
+});
+
+test('skips the site-wide share image, a page about something else, and a stock image two machines share', async () => {
+  const dir = tmp();
+  const pages = {
+    'https://shop.example/': '<meta property="og:image" content="https://shop.example/share.jpg">',
+    'https://shop.example/p1': '<meta property="og:image" content="https://shop.example/share.jpg"><h1>Pec deck NT-A-PFRD</h1>',
+    'https://other.example/p2': '<meta property="og:image" content="https://other.example/x.png"><h1>Gym equipment</h1>',
+    'https://third.example/a': '<meta property="og:image" content="https://cdn.example/same.png"><h1>Pec deck AB-1111</h1>',
+    'https://third.example/b': '<meta property="og:image" content="https://cdn.example/same.png"><h1>Pec deck AB-2222</h1>'
+  };
+  const get = async url => pages[url] != null
+    ? { status: 200, type: 'text/html', body: Buffer.from(pages[url]), url }
+    : { status: 200, type: 'image/png', body: PNG, url };
+  const g = createGearPhotos({ dir, get, log: quiet });
+  const out = await g.attach({ candidates: [
+    { machine: { name: 'Pec deck', model: 'NT-A-PFRD', page: 'https://shop.example/p1' } },
+    { machine: { name: 'Pec deck', model: 'XY-9999', page: 'https://other.example/p2' } },
+    { machine: { name: 'Pec deck', model: 'AB-1111', page: 'https://third.example/a' } },
+    { machine: { name: 'Pec deck', model: 'AB-2222', page: 'https://third.example/b' } }
+  ] });
+  for (const c of out.candidates) assert.equal(c.machine.photo, undefined, c.machine.model);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test('keeps no strip-shaped picture', async () => {
+  const dir = tmp();
+  const g = createGearPhotos({ dir, get: async url => ({ status: 200, type: 'image/png', body: png(900, 200), url }), log: quiet });
+  const out = await g.attach({ candidates: [{ machine: { name: 'X', image: 'https://cdn.example/a.png' } }] });
+  assert.equal(out.candidates[0].machine.photo, undefined);
   fs.rmSync(dir, { recursive: true, force: true });
 });
 

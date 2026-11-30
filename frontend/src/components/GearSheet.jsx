@@ -55,12 +55,27 @@ function GearPhoto({ m, className = 'gear-pic' }) {
   const [tried, setTried] = useState(0)
   useEffect(() => { setTried(0) }, [key])
   const src = list[tried]
-  if (src) return <div className={className}><img key={src} src={src} alt={m?.name || ''} loading="lazy" referrerPolicy="no-referrer" onError={() => setTried(i => i + 1)} /></div>
   const href = lookUrl(m)
+  if (src) {
+    const img = <img key={src} src={src} alt={m?.name || ''} loading="lazy" referrerPolicy="no-referrer" onError={() => setTried(i => i + 1)} />
+    // A photo can be the wrong one (a shop's logo, another model): a tap opens the page it came
+    // from, or a photo search, so the lifter can see the machine for themselves.
+    return href
+      ? <a className={className} href={href} target="_blank" rel="noopener noreferrer" aria-label={t('See more photos')}>{img}<span className="gear-pic-go"><Icon name="link" /></span></a>
+      : <div className={className}>{img}</div>
+  }
   const inner = <><Icon name="machine" /><span>{m?.page ? t('See it on the product page') : t('Search for photos')}</span>{href && <Icon name="link" />}</>
   return href
     ? <a className={className + ' ph'} href={href} target="_blank" rel="noopener noreferrer"><span className="gear-ph">{inner}</span></a>
     : <div className={className + ' ph'}><span className="gear-ph"><Icon name="machine" /></span></div>
+}
+
+/** The machine's name, as a link to where its photos are. */
+const MachineName = ({ m, className }) => {
+  const href = lookUrl(m)
+  return href
+    ? <a className={className + ' gear-name-link'} href={href} target="_blank" rel="noopener noreferrer">{m?.name}</a>
+    : <span className={className}>{m?.name}</span>
 }
 
 /** A share as four bars, read at a glance. */
@@ -95,7 +110,7 @@ export function GearProposal({ p, onDone, onWrong }) {
     {list.map((c, i) => <div key={i} className="gear-cand">
       <GearPhoto m={c.machine} />
       <div className="gear-cand-b">
-        <div className="gear-cand-n">{c.machine?.name}</div>
+        <MachineName m={c.machine} className="gear-cand-n" />
         {!!subOf(c.machine) && <div className="gear-sub">{subOf(c.machine)}</div>}
         {(c.tags || []).length > 0 && <div className="gear-tags">
           {c.tags.map((tg, j) => <span key={j} className="gear-tag"><b>{tg.key}</b>{tg.value}</span>)}
@@ -137,7 +152,7 @@ function GearMachine({ p, c, onBack, onDone, onDismiss }) {
 
   return <div className="pcard gear-card">
     <div className="pcard-eyebrow">{t('Machine research')}</div>
-    <h2 className="gear-h">{m.name}</h2>
+    <h2 className="gear-h"><MachineName m={m} className="" /></h2>
     {!!subOf(m) && <div className="gear-sub">{subOf(m)}</div>}
     <GearPhoto m={m} className="gear-hero" />
     <div className="gear-meta">

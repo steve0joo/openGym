@@ -5918,5 +5918,6 @@ export default {
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "同名的器材可能是不同的機器，練到的肌肉也不同。請選出你健身房裡的那台。",
   "This is it": "就是這台",
   "Search for photos": "搜尋圖片",
+  "See more photos": "查看更多圖片",
   "See it on the product page": "在產品頁面查看",
 }

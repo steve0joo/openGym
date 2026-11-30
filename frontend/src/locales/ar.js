@@ -5980,5 +5980,6 @@ export default {
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "قد يدل الاسم نفسه على أجهزة مختلفة تعمل على عضلات مختلفة. اختر الجهاز الموجود في ناديك.",
   "This is it": "هذا هو",
   "Search for photos": "البحث عن صور",
+  "See more photos": "عرض المزيد من الصور",
   "See it on the product page": "عرضه في صفحة المنتج",
 }

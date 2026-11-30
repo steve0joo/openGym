@@ -9,6 +9,15 @@
  * Where the page comes from: the one the Coach named for that machine, otherwise one of the pages
  * it read (the job's sources) whose address or title carries the machine's model code.
  *
+ * Many pages name a picture that is not the machine: the shop's logo, a banner, one share image
+ * for the whole site. So a picture is only kept when
+ *   - its address does not read like a logo, icon, banner or placeholder,
+ *   - the page it came from mentions the machine (its model code, or its name),
+ *   - it is not the picture the site's front page names too (the site-wide default),
+ *   - it is a real photo size and shape (not tiny, not a long strip), and
+ *   - no other machine in the same answer got the same picture.
+ * A wrong photo can still slip through, so the card opens the page (or a photo search) on a tap.
+ *
  * Outbound rules are the integrations' own (net-guard.js): https only, no private, loopback or
  * link-local address, judged in the connection's own lookup so DNS rebinding cannot step around
  * them, and again on every redirect. Each download is capped in size and time, and only a real
@@ -92,6 +101,46 @@ export function previewImageOf(html, base) {
   } catch { return null; }
 }
 
+// Addresses that name a logo, an icon or a stand-in rather than a product photo.
+const NOT_A_PHOTO = /(^|[\/_.-])(logo|logos|favicon|icon|icons|sprite|banner|bnr|placeholder|no[-_]?image|noimg|default[-_]?(og|share|img|image|thumb)?|og[-_]?(default|image[-_]?default)|share[-_]?(img|image)|sns|kakao(talk)?|ci|bi)([\/_.-]|\d|$)/i;
+export function looksLikeLogo(url) {
+  try { return NOT_A_PHOTO.test(decodeURIComponent(new URL(url).pathname)); } catch { return true; }
+}
+
+/** Width and height of a PNG, JPEG, GIF or WebP from its bytes, or null. */
+export function imageSize(b) {
+  if (!Buffer.isBuffer(b) || b.length < 30) return null;
+  if (b[0] === 0x89 && b.toString('latin1', 1, 4) === 'PNG') return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+  if (b.toString('latin1', 0, 3) === 'GIF') return { w: b.readUInt16LE(6), h: b.readUInt16LE(8) };
+  if (b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') {
+    const kind = b.toString('latin1', 12, 16);
+    if (kind === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+    if (kind === 'VP8L') { const v = b.readUInt32LE(21); return { w: 1 + (v & 0x3fff), h: 1 + ((v >> 14) & 0x3fff) }; }
+    if (kind === 'VP8 ') return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+    return null;
+  }
+  if (b[0] === 0xff && b[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < b.length) {
+      if (b[i] !== 0xff) { i++; continue; }
+      const marker = b[i + 1];
+      if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) { i += 2; continue; }
+      const len = b.readUInt16BE(i + 2);
+      if (marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc) {
+        return { h: b.readUInt16BE(i + 5), w: b.readUInt16BE(i + 7) };
+      }
+      i += 2 + len;
+    }
+  }
+  return null;
+}
+// A product photo: big enough to see the machine, and no long strip (a logo or a banner).
+export function photoShaped(size) {
+  if (!size || !size.w || !size.h) return false;
+  const r = size.w / size.h;
+  return Math.min(size.w, size.h) >= 240 && r >= 0.5 && r <= 2;
+}
+
 const squash = s => String(s || '').toLowerCase().replace(/[^a-z0-9가-힣]/g, '');
 
 /** The page to read for one candidate: its own, or a source that carries its model code. */
@@ -103,6 +152,15 @@ export function pageFor(candidate, sources) {
   const hit = (Array.isArray(sources) ? sources : []).find(s => s && /^https:\/\//i.test(s.url || '') &&
     (squash(s.url).includes(model) || squash(s.title).includes(model)));
   return hit ? hit.url : null;
+}
+
+/** Whether a page is about this machine: it carries the model code, or the name. */
+export function pageMentions(html, machine) {
+  const text = squash(String(html || '').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' '));
+  const model = squash(machine?.model);
+  if (model.length >= 4 && text.includes(model)) return true;
+  const name = squash(machine?.name);
+  return name.length >= 4 && text.includes(name);
 }
 
 /** The store: fetch and keep photos, and hand back a stored one. */
@@ -117,10 +175,12 @@ export function createGearPhotos({ dir, get = guardedGet, log = console } = {}) 
   };
 
   async function keepImage(url) {
+    if (looksLikeLogo(url)) return null;
     const r = await get(url, { maxBytes: IMAGE_BYTES + 1, accept: 'image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8' });
     if (r.status !== 200 || r.body.length > IMAGE_BYTES || r.body.length < 200) return null;
     const sn = sniffMedia(r.body.subarray(0, 64));
     if (!sn || sn.category !== 'still') return null;
+    if (!photoShaped(imageSize(r.body))) return null;
     const hash = crypto.createHash('sha256').update(r.body).digest('hex');
     ensure();
     const file = path.join(dir, `${hash}.${sn.ext}`);
@@ -135,35 +195,55 @@ export function createGearPhotos({ dir, get = guardedGet, log = console } = {}) 
     return hash;
   }
 
-  /** A stored photo for this candidate, as its hash, or null. Never throws. */
-  async function photoFor(candidate, sources) {
-    const tries = [];
-    if (candidate?.machine?.image) tries.push(() => candidate.machine.image);
-    const page = pageFor(candidate, sources);
-    if (page) {
-      tries.push(async () => {
-        const r = await get(page, { maxBytes: PAGE_BYTES, accept: 'text/html,application/xhtml+xml' });
-        if (r.status !== 200 || !/html/i.test(r.type)) return null;
-        return previewImageOf(r.body.toString('utf8'), r.url);
-      });
+  const readPage = async url => {
+    const r = await get(url, { maxBytes: PAGE_BYTES, accept: 'text/html,application/xhtml+xml' });
+    if (r.status !== 200 || !/html/i.test(r.type)) return null;
+    return { html: r.body.toString('utf8'), url: r.url };
+  };
+
+  // The picture a site's front page names: the share image it puts on every page.
+  const siteDefault = (cache, pageUrl) => {
+    let origin;
+    try { origin = new URL(pageUrl).origin; } catch { return Promise.resolve(null); }
+    if (!cache.has(origin)) {
+      cache.set(origin, readPage(origin + '/').then(p => (p ? previewImageOf(p.html, p.url) : null)).catch(() => null));
     }
-    for (const t of tries) {
+    return cache.get(origin);
+  };
+
+  /** A stored photo for this candidate, as its hash, or null. Never throws. */
+  async function photoFor(candidate, sources, cache = new Map()) {
+    const m = candidate?.machine || {};
+    const page = pageFor(candidate, sources);
+    const keep = async url => {
+      try { return url ? await keepImage(url) : null; }
+      catch (e) { log.warn?.(`coach: machine photo not fetched (${e.code || e.message})`); return null; }
+    };
+    let hash = null;
+    if (page) {
       try {
-        const url = await t();
-        if (!url) continue;
-        const hash = await keepImage(url);
-        if (hash) return { hash, ...(page ? { page } : {}) };
+        const p = await readPage(page);
+        if (p && pageMentions(p.html, m)) {
+          const url = previewImageOf(p.html, p.url);
+          if (url && url !== await siteDefault(cache, p.url)) hash = await keep(url);
+        }
       } catch (e) {
-        log.warn?.(`coach: machine photo not fetched (${e.code || e.message})`);
+        log.warn?.(`coach: product page not read (${e.code || e.message})`);
       }
     }
-    return page ? { page } : null;
+    if (!hash && m.image) hash = await keep(m.image);
+    return hash ? { hash, ...(page ? { page } : {}) } : page ? { page } : null;
   }
 
   /** Every candidate of a gear answer with `photo` (a path on this server) and `page` filled in where found. */
   async function attach(proposal) {
     const list = Array.isArray(proposal?.candidates) ? proposal.candidates : [];
-    const got = await Promise.all(list.map(c => photoFor(c, proposal.sources)));
+    const cache = new Map();
+    const got = await Promise.all(list.map(c => photoFor(c, proposal.sources, cache)));
+    // One picture for two different machines is a page's stock image, right for neither.
+    const seen = new Map();
+    for (const g of got) if (g?.hash) seen.set(g.hash, (seen.get(g.hash) || 0) + 1);
+    for (const g of got) if (g?.hash && seen.get(g.hash) > 1) delete g.hash;
     return {
       ...proposal,
       candidates: list.map((c, i) => !got[i] ? c : {

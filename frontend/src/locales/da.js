@@ -5865,5 +5865,6 @@ export default {
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Samme navn kan dække maskiner, der træner forskellige muskler. Vælg den i dit fitnesscenter.",
   "This is it": "Det er den",
   "Search for photos": "Søg efter billeder",
+  "See more photos": "Se flere billeder",
   "See it on the product page": "Se den på produktsiden",
 }

@@ -5921,5 +5921,6 @@ export default {
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Tas pats pavadinimas gali reikšti skirtingus treniruoklius, kurie dirba skirtingus raumenis. Pasirink esantį tavo sporto salėje.",
   "This is it": "Tai šis",
   "Search for photos": "Ieškoti nuotraukų",
+  "See more photos": "Daugiau nuotraukų",
   "See it on the product page": "Žiūrėti produkto puslapyje",
 }

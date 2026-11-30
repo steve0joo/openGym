@@ -117,6 +117,18 @@ describe('GearSheet', () => {
     expect(host.querySelector('a.gear-pic.ph')).not.toBeNull()
   })
 
+  it('opens the page with the machine\'s photos from the photo and the name', () => {
+    mocks.pending = proposal([cand({ page: 'https://maker.example/press' }), cand({ name: 'Pec deck', brand: 'Newtech', model: 'NT-A-PFRD' })])
+    render(<GearSheet close={() => {}} />)
+    const pics = host.querySelectorAll('a.gear-pic')
+    expect(pics[0].getAttribute('href')).toBe('https://maker.example/press')
+    expect(pics[0].querySelector('img')).not.toBeNull()
+    expect(pics[1].getAttribute('href')).toContain('google.com/search?tbm=isch&q=Newtech%20NT-A-PFRD%20Pec%20deck')
+    const names = host.querySelectorAll('a.gear-name-link')
+    expect(names[0].getAttribute('href')).toBe('https://maker.example/press')
+    expect(names[1].textContent).toBe('Pec deck')
+  })
+
   it('takes no photo path that is not this server\'s', async () => {
     const { photoSources } = await import('./GearSheet.jsx')
     expect(photoSources({ photo: 'https://evil.example/x.jpg' })).toEqual([])

@@ -5925,5 +5925,6 @@ export default {
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Aynı ad, farklı kasları çalıştıran farklı makineler olabilir. Salonundakini seç.",
   "This is it": "Bu",
   "Search for photos": "Fotoğraf ara",
+  "See more photos": "Daha fazla fotoğraf gör",
   "See it on the product page": "Ürün sayfasında gör",
 }

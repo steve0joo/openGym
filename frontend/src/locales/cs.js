@@ -5891,5 +5891,6 @@ export default {
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Stejný název mohou mít různé stroje, které zapojují jiné svaly. Vyber ten ze své posilovny.",
   "This is it": "To je on",
   "Search for photos": "Hledat fotky",
+  "See more photos": "Zobrazit další fotky",
   "See it on the product page": "Zobrazit na stránce produktu",
 }

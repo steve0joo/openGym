@@ -5891,5 +5891,6 @@ export default {
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "یک نام می‌تواند دستگاه‌های مختلفی باشد که عضلات متفاوتی را درگیر می‌کنند. دستگاه باشگاهت را انتخاب کن.",
   "This is it": "همین است",
   "Search for photos": "جست‌وجوی عکس",
+  "See more photos": "دیدن عکس‌های بیشتر",
   "See it on the product page": "دیدن در صفحهٔ محصول",
 }

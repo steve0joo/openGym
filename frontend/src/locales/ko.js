@@ -5925,5 +5925,6 @@ export default {
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "이름이 같아도 생김새와 쓰는 근육이 달라요. 헬스장에 있는 기구를 골라 주세요.",
   "This is it": "이 기구예요",
   "Search for photos": "사진 검색하기",
+  "See more photos": "사진 더 보기",
   "See it on the product page": "제품 페이지에서 보기",
 }

@@ -6004,5 +6004,6 @@ export default {
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "একই নামের আলাদা মেশিন আলাদা পেশিতে কাজ করতে পারে। আপনার জিমেরটি বেছে নিন।",
   "This is it": "এটাই",
   "Search for photos": "ছবি খুঁজুন",
+  "See more photos": "আরও ছবি দেখুন",
   "See it on the product page": "পণ্যের পেজে দেখুন",
 }

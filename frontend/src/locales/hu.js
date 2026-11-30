@@ -5928,5 +5928,6 @@ export default {
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Ugyanaz a név különböző gépeket jelenthet, amelyek más izmokat dolgoztatnak. Válaszd ki a termedben lévőt.",
   "This is it": "Ez az",
   "Search for photos": "Fotók keresése",
+  "See more photos": "További fotók",
   "See it on the product page": "Megtekintés a termékoldalon",
 }

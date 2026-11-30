@@ -5925,5 +5925,6 @@ export default {
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Un même nom peut désigner des machines qui ne travaillent pas les mêmes muscles. Choisis celle de ta salle.",
   "This is it": "C’est celle-ci",
   "Search for photos": "Chercher des photos",
+  "See more photos": "Voir plus de photos",
   "See it on the product page": "Voir sur la page du produit",
 }
