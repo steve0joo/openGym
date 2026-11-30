@@ -20,7 +20,7 @@ export default function Toast() {
     </button>}
     <span className="toast-msg">{msg}</span>
     {live && <button type="button" className="toast-act" key={action.id} onClick={runToastAction}>
-      <Icon name={action.icon || 'undo'} />{action.label}
+      <Icon name="undo" />{action.label}
     </button>}
   </div>
 }

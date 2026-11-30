@@ -4341,6 +4341,7 @@ export const PT_BR_OVERRIDES = {
   "Machines named “{0}”": "Máquinas chamadas “{0}”",
   "You can close this and keep using the app. We’ll let you know when it’s ready.": "Você pode fechar isto e continuar usando o app. Avisaremos quando estiver pronta.",
   "Keep using the app": "Continuar usando o app",
+  "Pick the machine in your gym, then save the grips you use.": "Escolha a máquina da sua academia e salve as pegadas que você usa.",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

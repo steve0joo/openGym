@@ -231,10 +231,11 @@ export default function GearSheet({ initial = '', onSaved, close }) {
     setBusy(true); setError(null)
     try {
       const list = grips.split(/[,،、;\n]/).map(s => s.trim()).filter(Boolean)
-      const r = await requestGear({ name: name.trim(), brand: brand.trim(), model: model.trim(), grips: list, note: note.trim() })
+      const request = { name: name.trim(), brand: brand.trim(), model: model.trim(), grips: list, note: note.trim() }
+      const r = await requestGear(request)
       setAgain(false)
       setSent(r?.job?.id || 'started')
-      watchGear(r?.job?.id || null)
+      watchGear(r?.job?.id || null, request)
       refresh()
     } catch (e) {
       if (!isDeclined(e)) setError(e?.data?.code ? jobErrorText(e.data.code) : (e?.message || t('Something went wrong on the server.')))

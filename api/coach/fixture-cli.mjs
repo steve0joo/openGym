@@ -22,6 +22,10 @@ const read = () => new Promise(resolve => {
 
 const prompt = await read();
 
+// `slow`: every answer takes a few seconds, the way a real provider with web search does, so a
+// screen's waiting state (and what happens when you leave it) can be walked by hand.
+if (MODE === 'slow') await new Promise(r => setTimeout(r, 8000));
+
 if (MODE === 'timeout') { await new Promise(() => {}); }          // never resolves — the runner kills us
 if (MODE === 'crash') { process.stderr.write('fixture: simulated crash\n'); process.exit(3); }
 if (MODE === 'invalid') { process.stdout.write('I am afraid I cannot do that.\n'); process.exit(0); }
@@ -133,6 +137,28 @@ if (kind === 'adapt') {
     : [{ type: 'sets', entry: f.entry, exId: en.id, sets: Math.max(0, open - 1), why: 'One set less keeps the session doable today.' }];
   if (f.reason === 'pain' && open) changes.push({ type: 'rest', entry: f.entry === 0 ? 1 : 0, rest: 120, why: 'A longer break before the next one.' });
   out({ coach_contract: 1, summary: `For ${en.name || en.id}: ${changes.length} change(s).`, changes: changes.filter(c => (P.today.entries[c.entry]?.sets || []).some(s => !s.warmup && !s.done)) });
+}
+
+// gear: one machine per answer, every grip asked for answered, so the research card can be walked
+// without an AI account. The photo fields stay empty: the fixture reads no web.
+if (kind === 'gear') {
+  const g = P.gear || {};
+  const grips = (g.grips || []).length ? g.grips : ['standard'];
+  out({
+    coach_contract: 1,
+    candidates: [{
+      machine: { name: g.name || 'Machine', ...(g.brand ? { brand: g.brand } : {}), ...(g.model ? { model: g.model } : {}), kind: 'selectorized' },
+      summary: 'A fixture answer: the shape of a real one, none of its research.',
+      confidence: 'low',
+      tags: [{ key: 'Source', value: 'Fixture' }],
+      variants: grips.map(grip => ({
+        grip, label: `${g.name || 'Machine'}, ${grip}`, bp: 'chest',
+        muscles: [{ muscle: 'chest', weight: 1 }, { muscle: 'front-delts', weight: 0.5 }],
+        why: 'Fixture shares.'
+      })),
+      cautions: []
+    }]
+  });
 }
 
 // review

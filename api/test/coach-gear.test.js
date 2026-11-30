@@ -126,3 +126,15 @@ test('the prompt keeps the answer short and asks for a photo it saw', () => {
   assert.match(system, /never build or guess one/);
   assert.match(system, /one sentence/);
 });
+
+test('the fixture provider answers a research job in the shape the validator takes', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const { fileURLToPath } = await import('node:url');
+  const cli = fileURLToPath(new URL('../coach/fixture-cli.mjs', import.meta.url));
+  const payload = { task: 'gear', gear: REQUEST };
+  const r = spawnSync(process.execPath, [cli], { input: 'Research it.\n```json\n' + JSON.stringify(payload) + '\n```\n', encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const v = validateGear(JSON.parse(r.stdout), REQUEST);
+  assert.equal(v.ok, true, (v.errors || []).join('; '));
+  assert.deepEqual(v.proposal.candidates[0].variants.map(x => x.grip), ['neutral', 'overhand']);
+});

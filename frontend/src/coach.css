@@ -454,3 +454,11 @@
 .gear-more p { margin: 0 0 8px; line-height: 1.5; }
 .gear-folds { border-top: 1px solid var(--sep); padding-top: 4px; }
 .gear-ft { display: grid; gap: 6px; margin-top: 16px; }
+
+/* The popup after machine research ends elsewhere in the app (GearDone.jsx). */
+.gear-done { text-align: center; padding: 6px 2px 2px; }
+.gear-done-ic { width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 50%; display: grid; place-items: center; background: var(--acc-soft, rgba(160, 220, 60, .16)); color: var(--acc-ink, var(--acc)); font-size: 24px; }
+.gear-done-ic.bad { background: rgba(255, 69, 58, .14); color: var(--red); }
+.gear-done h3 { margin: 0 0 6px; }
+.gear-done-n { font-weight: 600; margin-bottom: 6px; }
+.gear-done p { margin: 0 0 18px; line-height: 1.5; }

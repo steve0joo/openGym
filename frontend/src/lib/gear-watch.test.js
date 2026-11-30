@@ -1,15 +1,11 @@
 // @vitest-environment happy-dom
-// Machine research in the background: the watch says when the job ends, unless the sheet is
-// already showing it, and opens the answer from its toast.
+// Machine research in the background: the watch raises the popup when the job ends, unless the
+// research sheet is already showing it.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-const mocks = vi.hoisted(() => ({ status: null, toast: vi.fn(), gearSheet: vi.fn() }))
-vi.mock('./coach-api.js', () => ({
-  coachStatus: vi.fn(async () => mocks.status),
-  jobErrorText: c => 'error ' + c
-}))
-vi.mock('../store/useUI.js', () => ({ useUI: { getState: () => ({ toast: mocks.toast }) } }))
-vi.mock('../components/GearSheet.jsx', () => ({ gearSheet: mocks.gearSheet }))
+const mocks = vi.hoisted(() => ({ status: null, popup: vi.fn() }))
+vi.mock('./coach-api.js', () => ({ coachStatus: vi.fn(async () => mocks.status) }))
+vi.mock('../components/GearDone.jsx', () => ({ gearDonePopup: mocks.popup }))
 
 const { verdict, watchGear, resumeGearWatch, sheetOpened, _forTests } = await import('./gear-watch.js')
 
@@ -31,30 +27,28 @@ describe('verdict', () => {
 })
 
 describe('the watch', () => {
-  beforeEach(() => { vi.useFakeTimers(); mocks.toast.mockClear(); mocks.gearSheet.mockClear(); sessionStorage.clear() })
+  beforeEach(() => { vi.useFakeTimers(); mocks.popup.mockClear(); sessionStorage.clear() })
   afterEach(() => { _forTests.stop(); vi.useRealTimers() })
 
-  it('raises a toast with Open when the answer is ready, and Open brings the sheet back', async () => {
+  it('raises the popup when the answer is ready, named after the machine', async () => {
     mocks.status = { job: { id: 'j1' } }
-    watchGear('j1')
+    watchGear('j1', { name: 'Pec deck' })
     await vi.advanceTimersByTimeAsync(4100)
-    expect(mocks.toast).not.toHaveBeenCalled()
-    mocks.status = { job: null, pending: { id: 'j1', kind: 'gear' } }
+    expect(mocks.popup).not.toHaveBeenCalled()
+    mocks.status = { job: null, pending: { id: 'j1', kind: 'gear', request: { name: 'Pec deck fly' } } }
     await vi.advanceTimersByTimeAsync(4100)
-    expect(mocks.toast).toHaveBeenCalledTimes(1)
-    const [msg, opts] = mocks.toast.mock.calls[0]
-    expect(msg).toBe('Machine research is ready.')
-    expect(opts.action).toBe('Open')
-    await opts.onAction()
-    expect(mocks.gearSheet).toHaveBeenCalled()
+    expect(mocks.popup).toHaveBeenCalledTimes(1)
+    expect(mocks.popup).toHaveBeenCalledWith({ ok: true, name: 'Pec deck fly' })
     expect(sessionStorage.getItem('gear_watch_v1')).toBeNull()
+    await vi.advanceTimersByTimeAsync(20000)
+    expect(mocks.popup).toHaveBeenCalledTimes(1)   // once, then the watch is done
   })
 
-  it('says why when the research failed', async () => {
+  it('says why when the research failed, and keeps the machine for a retry', async () => {
     mocks.status = { job: null, pending: null, last: { id: 'j2', outcome: 'failed', errorClass: 'timeout' } }
-    watchGear('j2')
+    watchGear('j2', { name: 'Leg press', brand: 'Newtech' })
     await vi.advanceTimersByTimeAsync(4100)
-    expect(mocks.toast.mock.calls[0][0]).toBe('Machine research didn’t finish. error timeout')
+    expect(mocks.popup).toHaveBeenCalledWith({ ok: false, name: 'Leg press', errorClass: 'timeout', request: { name: 'Leg press', brand: 'Newtech' } })
   })
 
   it('stays quiet while the sheet is open and showing it', async () => {
@@ -62,7 +56,7 @@ describe('the watch', () => {
     mocks.status = { job: null, pending: { id: 'j3', kind: 'gear' } }
     watchGear('j3')
     await vi.advanceTimersByTimeAsync(4100)
-    expect(mocks.toast).not.toHaveBeenCalled()
+    expect(mocks.popup).not.toHaveBeenCalled()
     closed(); closed()   // twice is once
     expect(_forTests.state().sheets).toBe(0)
   })
@@ -72,7 +66,7 @@ describe('the watch', () => {
     mocks.status = { job: null, pending: { id: 'j4', kind: 'gear' } }
     resumeGearWatch()
     await vi.advanceTimersByTimeAsync(600)
-    expect(mocks.toast).toHaveBeenCalledTimes(1)
+    expect(mocks.popup).toHaveBeenCalledTimes(1)
   })
 
   it('drops a stale watch instead of resuming it', async () => {

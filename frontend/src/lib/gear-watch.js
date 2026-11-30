@@ -1,22 +1,20 @@
 // Machine research (the `gear` job) takes a while, often a minute or more with web search. The
 // lifter does not have to wait on the sheet for it: this watches the job in the background and,
-// when it ends, says so in a toast. A ready answer comes with an "Open" that brings the sheet
-// back with it; a failed one says why. While the sheet itself is open it shows the outcome, so no
-// toast is raised then.
+// when it ends, raises a popup (GearDone.jsx) that stays until it is answered. A ready answer
+// offers the results; a failed one says why and offers to try again with the same machine.
+// While the research sheet itself is open it shows the outcome, so no popup is raised then.
 //
 // The job id is kept in sessionStorage, so a reload in the middle picks the watch up again
 // (App.jsx calls resumeGearWatch). A watch that sees nothing for longer than any job can run
 // gives up quietly.
-import { coachStatus, jobErrorText } from './coach-api.js'
-import { useUI } from '../store/useUI.js'
-import { t } from './i18n.js'
+import { coachStatus } from './coach-api.js'
 
 const KEY = 'gear_watch_v1'
 const POLL_MS = 4000
 const GIVE_UP_MS = 15 * 60 * 1000
 
 let timer = null
-let watching = null          // { id, at }
+let watching = null          // { id, at, request }
 let sheets = 0               // research sheets open right now
 
 const store = {
@@ -37,7 +35,7 @@ function stop() {
   store.set(null)
 }
 
-const openSheet = () => import('../components/GearSheet.jsx').then(m => m.gearSheet()).catch(() => {})
+const popup = props => import('../components/GearDone.jsx').then(m => m.gearDonePopup(props)).catch(() => {})
 
 /** What the watch does with one status answer: 'wait', 'ready', 'failed' or 'gone'. Pure, for the tests. */
 export function verdict(s, id) {
@@ -59,16 +57,16 @@ async function tick() {
   const v = verdict(s, w.id)
   if (v === 'wait') { timer = setTimeout(tick, POLL_MS); return }
   stop()
-  if (sheets > 0) return
-  const { toast } = useUI.getState()
-  if (v === 'ready') toast(t('Machine research is ready.'), { action: t('Open'), onAction: openSheet, icon: 'sparkles', ms: 12000 })
-  else if (v === 'failed') toast(t('Machine research didn’t finish.') + ' ' + jobErrorText(s.last.errorClass), { ms: 6000 })
+  if (sheets > 0 || (v !== 'ready' && v !== 'failed')) return
+  const request = w.request || null
+  if (v === 'ready') return popup({ ok: true, name: s.pending.request?.name || request?.name || s.pending.candidates?.[0]?.machine?.name || '' })
+  return popup({ ok: false, name: request?.name || '', errorClass: s.last.errorClass, request })
 }
 
-/** Start watching the research job `id` (as the server named it when it was queued). */
-export function watchGear(id, now = Date.now()) {
+/** Start watching the research job `id` (as the server named it when it was queued), for `request`. */
+export function watchGear(id, request = null, now = Date.now()) {
   clearTimeout(timer)
-  watching = { id: typeof id === 'string' ? id : null, at: now }
+  watching = { id: typeof id === 'string' ? id : null, at: now, ...(request ? { request } : {}) }
   store.set(watching)
   timer = setTimeout(tick, POLL_MS)
 }
