@@ -13,6 +13,7 @@
 import { glyphStr } from './glyphs.js';
 import { LIBRARY, LIB_BY_ID, libraryHas, libraryName, librarySlice, swapSlice, isStretch, MAX_LIBRARY, ownsNoDumbbells, gymMachines } from './library.js';
 import { muscleLoad, gymOf, challengesOf, recordsOf, measurementsOf, healthOf, rotationOf } from './context.js';
+import { logIssues } from './log-issues.js';
 import { shareOf } from './categories.js';
 import { asksForBodyweight, cleanHits } from './routine-library.js';
 
@@ -659,6 +660,16 @@ export function build(S, opts = {}) {
     if (share.health) { const h = healthOf(S, now, opts.vitals); if (h) p.health = h; }
     const rot = rotationOf(S);
     if (rot) p.rotation = rot;
+  }
+  // Numbers in the log that probably mean something else (core/log-issues.js): a plate-loaded
+  // machine that went from one side to both sides, a cardio speed nobody does. The Coach asks
+  // about them; the log itself is never changed here. A debrief only hears about its own day.
+  if (opts.kind === 'review' || opts.kind === 'ask' || opts.kind === 'debrief') {
+    const names = Object.fromEntries((Array.isArray(S.customEx) ? S.customEx : [])
+      .filter(c => c && typeof c.id === 'string' && typeof c.n === 'string').map(c => [c.id, c.n.slice(0, 80)]));
+    let issues = logIssues(S.workouts, names, S.logIssuesSeen);
+    if (opts.kind === 'debrief') { const w = findWorkout(S, opts.workoutId); issues = w ? issues.filter(x => x.d === String(w.d).slice(0, 10)) : []; }
+    if (issues.length) p.logIssues = issues;
   }
   // Someone who set up a home gym under Settings → Equipment and left the Coach's own equipment
   // question empty was handed the whole catalogue, leverage machines and all. The profile they

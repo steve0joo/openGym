@@ -37,6 +37,7 @@ import { clampIncline, inclineFrom, clampLevel, levelFrom } from './incline.js'
 import { NOTE_MAX } from './history.js'
 import { pickFor, inRange } from './import-choices.js'
 import { SET_TAGS } from './set-tags.js'
+import { KO_SOURCE, isKoreanLogHeader, hasHangul, matchKoreanExercise, koBodyPart, koSetType, KO_ASSISTED_NOTE } from './import-ko.js'
 import { SET_NOTE_MAX } from './set-notes.js'
 const SET_TAG_IDS = new Set(SET_TAGS.map(x => x.id))
 
@@ -155,6 +156,7 @@ function mapHeader(header) {
 export function detectSource(header) {
   const h = header.map(norm)
   if (h.includes('exercise id') && h.includes('set type')) return 'openGym'
+  if (isKoreanLogHeader(h)) return KO_SOURCE
   if (h.includes('exercise') && h.includes('est 1rm kg')) return 'GymMane'
   if (h.includes('exercise title') && h.includes('set index')) return 'Hevy'
   if (h.includes('exercise name') && h.includes('set order')) return 'Strong'
@@ -195,6 +197,10 @@ function wordsOf(name) {
   return k.split(' ').filter(w => w && !FILLER.has(w))
 }
 const keyOf = name => wordsOf(name).sort().join(' ')
+// The key an import groups a name's sets under. A name with no a-z in it (Korean, Japanese...)
+// has an empty word bag, and every such exercise in a file used to share that one key: a whole
+// Korean history became a single exercise of your own. Those keep their exact name instead.
+const rowKeyOf = name => keyOf(name) || 'raw:' + String(name || '').trim().toLowerCase()
 
 let INDEX = null
 function buildIndex() {
@@ -534,6 +540,14 @@ const monthOf = w => {
 }
 
 /** "2020-12-30 18:51:52" · "2024-03-07" · "2024/03/07" · "2024.03.07" · "22 Dec 2025, 08:00" · "21 août 2024, 18:00" · "07/03/2024" -> { d, t } */
+/** An ISO time with a zone ("...Z", "+09:00") as this device's own wall clock; anything else as it is. */
+export function localStamp(s) {
+  const v = String(s || '').trim()
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:?\d{2})$/.test(v)) return v
+  const t = new Date(v)
+  if (isNaN(t)) return v
+  return `${t.getFullYear()}-${p2(t.getMonth() + 1)}-${p2(t.getDate())} ${p2(t.getHours())}:${p2(t.getMinutes())}`
+}
 export function parseWhen(s) {
   const v = String(s || '').trim()
   let m = v.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?:[T ](\d{1,2}):(\d{2}))?/)
@@ -660,6 +674,10 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
   // a per-side set a row is, a drop-set's drops as rows of their own. Read that way only when the
   // header says it is ours.
   const own = source === 'openGym'
+  // weight-anything heads its distance "Distance(m)" but writes kilometres in it (a 5-minute ride
+  // at 1.52, a 10-minute walk at 0.996). Read as metres every session would be a few steps long.
+  const ko = source === KO_SOURCE
+  if (ko && map.distanceM !== undefined && map.distanceKm === undefined) { map.distanceKm = map.distanceM; delete map.distanceM }
   const dateCol = map.date !== undefined ? 'date' : map.startTime !== undefined ? 'startTime' : null
   if (!dateCol || map.exercise === undefined) return { error: 'unrecognised' }
   // Strong's Duration is how long the whole workout took ("1h 5m", "52m"), written on every
@@ -695,14 +713,16 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
   }
   const sessionKeyOf = (when, r) => map.session !== undefined
     ? when.d + '|' + cell(r, 'session')
-    : (source === 'Strong' || source === 'Hevy' || own) && when.t != null
+    : (source === 'Strong' || source === 'Hevy' || own || ko) && when.t != null
     ? when.d + '|' + when.t + '|' + (cell(r, 'workoutName') || '')
     : when.d
 
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i]
     const name = cell(r, 'exercise')
-    let when = parseWhen(cell(r, dateCol))
+    // weight-anything stamps each session in UTC ("2026-02-19T23:40:00.000Z" is a morning on the
+    // 20th in Seoul). Read as it is, every morning session landed on the day before.
+    let when = parseWhen(ko ? localStamp(cell(r, dateCol)) : cell(r, dateCol))
     if (!name || !when) { skipped++; continue }
     // Ours writes the day and the start apart, so a session that ran past midnight keeps its day.
     if (own && map.startTime !== undefined) {
@@ -719,7 +739,7 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
       if (text && keepNotes && inRange(when.d, from, to)) {
         const sk = sessionKeyOf(when, r)
         if (!rowNotes.has(sk)) rowNotes.set(sk, [])
-        rowNotes.get(sk).push([name.trim().toLowerCase(), keyOf(name), text])
+        rowNotes.get(sk).push([name.trim().toLowerCase(), rowKeyOf(name), text])
       }
       continue
     }
@@ -757,14 +777,15 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
     if (w < 0 || reps < 0 || secs < 0 || mins < 0 || km < 0 || w > maxW || reps > MAX_REPS || mins > 24 * 60 || km > MAX_KM) { skipped++; continue }
     // Sessions outside the days you chose stay in the file.
     if (!inRange(when.d, from, to)) { excluded++; continue }
-    const warmup = /warm/i.test(cell(r, 'setType')) || order === 'w'
+    const koType = ko ? koSetType(cell(r, 'setType')) : ''
+    const warmup = /warm/i.test(cell(r, 'setType')) || order === 'w' || koType === 'warmup'
 
     // Our own file names the exercise by id: a catalogue id is taken as it is, and a custom one
     // keeps its id too, so the same exercise on another device is the same exercise. Never a key
     // of Object.prototype ("constructor" would find a function in every index).
     const rawId = own ? cell(r, 'exerciseId') : ''
     const fileId = /^[A-Za-z0-9][\w.-]{0,63}$/.test(rawId) && !(rawId in Object.prototype) ? rawId : ''
-    const key = fileId ? 'id:' + fileId : keyOf(name)
+    const key = fileId ? 'id:' + fileId : rowKeyOf(name)
     // The match is cached per exact title, not per word bag: the bag drops "weighted", so
     // "Triceps Dip" and "Triceps Dip (Weighted)" would share one match, the first title's.
     const exact = fileId ? key : name.trim().toLowerCase()
@@ -778,7 +799,7 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
         // Localized titles still fall through to the word-bag matcher. A custom exercise of ours
         // stays custom: it was not in the catalogue on purpose.
         const alt = map.matchName !== undefined ? cell(r, 'matchName') : ''
-        const byName = () => (alt ? matchExercise(alt) || (isNoMatch(alt) ? null : matchExercise(name)) : matchExercise(name))
+        const byName = () => (alt ? matchExercise(alt) || (isNoMatch(alt) ? null : matchExercise(name)) : hasHangul(name) ? matchKoreanExercise(name) : matchExercise(name))
         const auto = mine ? mine.id : fileId ? null : canonicalExId((source === 'Hevy' ? matchHevyTitle(name) : null) || byName())
         autoOf.set(exact, auto)
         // Your pick for the name beats every guess; "keep it as your own" still finds the one an
@@ -800,12 +821,12 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
       let c = created.get(key)
       if (!c) {
         c = {
-          id: fileId || importId('im', source + '|' + name.toLowerCase()), n: own ? name : name.toLowerCase(), custom: true, eq: 'custom', tg: '', desc: '',
+          id: fileId || importId('im', source + '|' + name.toLowerCase()), n: own || hasHangul(name) ? name : name.toLowerCase(), custom: true, eq: 'custom', tg: '', desc: '',
           bp: CATEGORY_BP[cell(r, 'category').toLowerCase()] || (km ? 'cardio' : null)
             // Seconds with nothing else is a hold when the name says what it is (a plank is
             // core work); a name that says nothing keeps being read as cardio, as before.
             || (mins && !reps ? (secs > 0 ? bpFromName(name.toLowerCase()) : null) || 'cardio' : null)
-            || bpFromName(name.toLowerCase()) || 'upper legs',
+            || bpFromName(name.toLowerCase()) || koBodyPart(name) || 'upper legs',
         }
         created.set(key, c)
         unmatched.add(name)
@@ -855,7 +876,8 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
     }
     // A "failure" set type (Hevy's CSV writes one) is the app's set taken to failure; not on
     // cardio, which has no effort to read it as.
-    if (!warmup && !isCardio && (/^(f|fail|failure)$/i.test(String(cell(r, 'setType') || '').trim()) || order === 'f')) set.failure = true
+    if (!warmup && !isCardio && (/^(f|fail|failure)$/i.test(String(cell(r, 'setType') || '').trim()) || order === 'f' || koType === 'failure')) set.failure = true
+    if (koType === 'assisted' && !isCardio) set.note = KO_ASSISTED_NOTE
     // Timed holds have no effort field. Weighted reps can carry RIR or RPE; cardio can carry
     // RPE (not RIR) so the fatigue estimate can use the exported session effort. A set is kept
     // on one scale, so a file carrying both columns is read as RIR for reps work.
@@ -1013,7 +1035,7 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
   const used = new Set(workouts.flatMap(w => w.entries.map(e => e.id)))
   const matchedIds = [...new Set([...resolved.values()].filter(id => id && used.has(id)))]
   const names = [...stats.entries()].map(([exact, st]) => {
-    const id = resolved.get(exact) || created.get(keyOf(st.name))?.id || null
+    const id = resolved.get(exact) || created.get(rowKeyOf(st.name))?.id || null
     return { key: nameKey(st.name), name: st.name, id: id || null, auto: autoOf.has(exact) ? autoOf.get(exact) || null : id || null, sets: st.sets, workouts: st.sessions.size }
   })
   return {
