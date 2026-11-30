@@ -1,4 +1,4 @@
-// weight-anything exports (a "Grip type" column, one row per set, exercise names in Korean).
+// Fleek exports (a "Grip type" column, one row per set, exercise names in Korean).
 //
 // The word-bag matcher in import-csv.js only reads a-z, so a Korean name came out empty and every
 // lift landed as an exercise of your own filed under "upper legs". This reads them instead:
@@ -13,7 +13,7 @@
 import KO from '../exercise-names/ko.js'
 import { EXIDX, canonicalExId } from './exercises.js'
 
-export const KO_SOURCE = 'weight-anything'
+export const KO_SOURCE = 'Fleek'
 
 /** True when the header looks like that export: an exercise, a set type and a grip type. */
 export const isKoreanLogHeader = normHeader =>

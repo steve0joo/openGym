@@ -674,7 +674,7 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
   // a per-side set a row is, a drop-set's drops as rows of their own. Read that way only when the
   // header says it is ours.
   const own = source === 'openGym'
-  // weight-anything heads its distance "Distance(m)" but writes kilometres in it (a 5-minute ride
+  // Fleek heads its distance "Distance(m)" but writes kilometres in it (a 5-minute ride
   // at 1.52, a 10-minute walk at 0.996). Read as metres every session would be a few steps long.
   const ko = source === KO_SOURCE
   if (ko && map.distanceM !== undefined && map.distanceKm === undefined) { map.distanceKm = map.distanceM; delete map.distanceM }
@@ -720,7 +720,7 @@ export function parseWorkoutRows(rows, map, source, { unit = 'kg', customEx = []
   for (let i = 1; i < rows.length; i++) {
     const r = rows[i]
     const name = cell(r, 'exercise')
-    // weight-anything stamps each session in UTC ("2026-02-19T23:40:00.000Z" is a morning on the
+    // Fleek stamps each session in UTC ("2026-02-19T23:40:00.000Z" is a morning on the
     // 20th in Seoul). Read as it is, every morning session landed on the day before.
     let when = parseWhen(ko ? localStamp(cell(r, dateCol)) : cell(r, dateCol))
     if (!name || !when) { skipped++; continue }
