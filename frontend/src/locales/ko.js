@@ -5898,7 +5898,6 @@ export default {
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "조금 짧게",
   // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
-  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1은 가장 많이 일하는 근육입니다. 실제 느낌과 다른 비중은 바꿔 주세요.",
   "Anything else about it? (optional)": "그 밖에 알려 줄 것이 있나요? (선택)",
   "Brand (optional)": "브랜드 (선택)",
   "Fairly sure": "어느 정도 확실함",
@@ -5915,4 +5914,11 @@ export default {
   "The demo can’t research machines.": "데모에서는 기구를 조사할 수 없습니다.",
   "What is it? (e.g. seated chest press)": "어떤 기구인가요? (예: 시티드 체스트 프레스)",
   "the Coach finds which muscles each grip works": "그립마다 어떤 근육을 쓰는지 코치가 찾아 줍니다",
+  "Add the model name on the frame or what makes it different, then search again.": "기구 프레임에 적힌 모델명이나 다른 점을 적고 다시 찾아 주세요.",
+  "Is this the machine you meant?": "찾으시는 기구가 맞나요?",
+  "Not this one": "이 기구가 아니에요",
+  "Open the product page": "제품 페이지 열기",
+  "Setup tips": "설정 팁",
+  "Why": "이유",
+  "Yes, that’s it": "네, 맞아요",
 }

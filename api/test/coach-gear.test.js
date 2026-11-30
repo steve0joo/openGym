@@ -85,3 +85,19 @@ test('a researched machine gives back the proposal it was asked beside', () => {
   const plan = { kind: 'create', id: 'p' };
   assert.equal(waitingProposal({ kind: 'gear', prev: plan }), plan);
 });
+
+test('a photo of the machine is kept only as an https address', () => {
+  const answer = m => validateGear({ ...ANSWER, machine: { ...ANSWER.machine, ...m } }, REQUEST).proposal.machine;
+  assert.equal(answer({ image: 'https://maker.example/press.jpg', page: 'https://maker.example/press' }).image, 'https://maker.example/press.jpg');
+  assert.equal(answer({ image: 'http://maker.example/press.jpg' }).image, undefined);
+  assert.equal(answer({ image: 'javascript:alert(1)' }).image, undefined);
+  assert.equal(answer({ image: 'https://user:pw@maker.example/a.jpg' }).image, undefined);
+  assert.equal(answer({ image: 'not a url' }).image, undefined);
+});
+
+test('the prompt keeps the answer short and asks for a photo it saw', () => {
+  const { system } = buildPromptParts('gear', { task: 'gear' });
+  assert.match(system, /machine\.image/);
+  assert.match(system, /never build or guess one/);
+  assert.match(system, /one sentence/);
+});

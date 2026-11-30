@@ -5901,7 +5901,6 @@ export default {
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "kicsit rövidebben",
   // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
-  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "Az 1 a legtöbbet dolgozó izom. Módosíts minden arányt, ami nem egyezik azzal, ahogy a gépet érzed.",
   "Anything else about it? (optional)": "Bármi más róla? (nem kötelező)",
   "Brand (optional)": "Márka (nem kötelező)",
   "Fairly sure": "Elég biztos",
@@ -5918,4 +5917,11 @@ export default {
   "The demo can’t research machines.": "A demó nem tud gépeket kutatni.",
   "What is it? (e.g. seated chest press)": "Mi ez? (pl. ülő mellnyomó gép)",
   "the Coach finds which muscles each grip works": "az Edző kideríti, melyik fogás mely izmokat dolgoztatja",
+  "Add the model name on the frame or what makes it different, then search again.": "Add meg a vázon lévő modellnevet vagy ami megkülönbözteti, és keress újra.",
+  "Is this the machine you meant?": "Ez az a gép, amire gondoltál?",
+  "Not this one": "Nem ez az",
+  "Open the product page": "Termékoldal megnyitása",
+  "Setup tips": "Beállítási tippek",
+  "Why": "Miért",
+  "Yes, that’s it": "Igen, ez az",
 }

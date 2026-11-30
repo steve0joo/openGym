@@ -4327,7 +4327,6 @@ export const PT_BR_OVERRIDES = {
   "Android Settings, Apps, openGym, Notifications.": "Configurações do Android, Apps, openGym, Notificações.",
   "Follows the main page. Switch this on to pick the details and buttons for this type yourself.": "Segue a página principal. Ative isto para escolher você mesmo os detalhes e os botões deste tipo.",
   // --- Machine research (the `gear` job): pt-PT "tu" forms and "pega" made Brazilian ---
-  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1 é o músculo que mais trabalha. Altere qualquer parte que não corresponda ao que você sente na máquina.",
   "Grips you use, separated by commas (optional)": "Pegadas que você usa, separadas por vírgulas (opcional)",
   "Looking the machine up…": "Procurando a máquina…",
   "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "O Coach procura a máquina e diz quais músculos cada pegada trabalha. Só é enviado o que você escreve aqui, não o seu treino.",
@@ -4335,6 +4334,9 @@ export const PT_BR_OVERRIDES = {
   "What is it? (e.g. seated chest press)": "O que é? (ex.: supino sentado na máquina)",
   "the Coach finds which muscles each grip works": "o Coach descobre quais músculos cada pegada trabalha",
   "Fairly sure": "Bem certo",
+  "Add the model name on the frame or what makes it different, then search again.": "Acrescente o nome do modelo escrito na estrutura ou o que a diferencia e pesquise de novo.",
+  "Is this the machine you meant?": "É esta a máquina que você procurava?",
+  "Why": "Por quê",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

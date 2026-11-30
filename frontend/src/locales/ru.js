@@ -5902,7 +5902,6 @@ export default {
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "чуть покороче",
   // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
-  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1 — мышца, которая работает больше всего. Измени любую долю, если ощущения на тренажёре другие.",
   "Anything else about it? (optional)": "Что-то ещё о нём? (необязательно)",
   "Brand (optional)": "Бренд (необязательно)",
   "Fairly sure": "Довольно уверен",
@@ -5919,4 +5918,11 @@ export default {
   "The demo can’t research machines.": "Демо не может изучать тренажёры.",
   "What is it? (e.g. seated chest press)": "Что это? (например, жим от груди сидя)",
   "the Coach finds which muscles each grip works": "Тренер выяснит, какие мышцы работают при каждом хвате",
+  "Add the model name on the frame or what makes it different, then search again.": "Добавь название модели с рамы или чем он отличается и поищи снова.",
+  "Is this the machine you meant?": "Это тот тренажёр, который ты имел в виду?",
+  "Not this one": "Не этот",
+  "Open the product page": "Открыть страницу товара",
+  "Setup tips": "Советы по настройке",
+  "Why": "Почему",
+  "Yes, that’s it": "Да, это он",
 }

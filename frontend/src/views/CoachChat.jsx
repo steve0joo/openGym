@@ -31,7 +31,7 @@ import {
   changeTitle, changeValues, changeMeaning, exName, canRevert, revertLast
 } from '../lib/coach.js'
 import { AdaptProposal, adaptTitle } from '../components/WorkoutCoachSheet.jsx'
-import { GearProposal } from '../components/GearSheet.jsx'
+import { GearProposal, gearSheet } from '../components/GearSheet.jsx'
 import { insightsFor, sessionInsights } from '../lib/coach-insights.js'
 import { useCoachStatus, requestReview, requestDebrief, requestPlan, refinePlan, askCoach, resolvePending, cohortStats, setCohortShare, jobErrorText, awaitedJob, settleAwaited, JOB_ERRORS, ensureAiConsent, isDeclined } from '../lib/coach-api.js'
 import { AiConsentSection } from '../components/CoachConsentSheet.jsx'
@@ -255,7 +255,7 @@ export default function CoachChat() {
         <AdaptProposal p={pending} onDone={refresh} />
       </div>}
       {pending && !job && pending.kind === 'gear' && <div className="msg coach" style={{ maxWidth: '100%', width: '100%' }}>
-        <GearProposal p={pending} onDone={refresh} />
+        <GearProposal p={pending} onDone={refresh} onWrong={req => { refresh(); gearSheet(req) }} />
       </div>}
       {pending && !job && pending.kind !== 'ask' && pending.kind !== 'adapt' && pending.kind !== 'gear' && (pending.kind === 'create'
         ? <PlanCard p={pending} S={S} update={update} toast={toast} nav={nav} refresh={refresh} />

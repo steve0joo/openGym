@@ -5977,7 +5977,6 @@ export default {
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "একটু কম সময়",
   // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
-  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1 হলো যে পেশি সবচেয়ে বেশি কাজ করে। মেশিনে আপনার অনুভূতির সাথে না মেলা যেকোনো অংশ বদলান।",
   "Anything else about it? (optional)": "এটি সম্পর্কে আর কিছু? (ঐচ্ছিক)",
   "Brand (optional)": "ব্র্যান্ড (ঐচ্ছিক)",
   "Fairly sure": "মোটামুটি নিশ্চিত",
@@ -5994,4 +5993,11 @@ export default {
   "The demo can’t research machines.": "ডেমো মেশিন গবেষণা করতে পারে না।",
   "What is it? (e.g. seated chest press)": "এটি কী? (যেমন বসে চেস্ট প্রেস)",
   "the Coach finds which muscles each grip works": "কোচ খুঁজে বের করে প্রতিটি গ্রিপ কোন পেশিতে কাজ করে",
+  "Add the model name on the frame or what makes it different, then search again.": "ফ্রেমে লেখা মডেলের নাম বা যা একে আলাদা করে তা যোগ করুন, তারপর আবার খুঁজুন।",
+  "Is this the machine you meant?": "এটাই কি আপনার বোঝানো মেশিন?",
+  "Not this one": "এটা নয়",
+  "Open the product page": "পণ্যের পেজ খুলুন",
+  "Setup tips": "সেটআপ টিপস",
+  "Why": "কেন",
+  "Yes, that’s it": "হ্যাঁ, এটাই",
 }

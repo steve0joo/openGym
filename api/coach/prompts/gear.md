@@ -11,13 +11,17 @@ This lifter wants to know which muscles one specific machine in their gym loads,
 
 ## What to answer
 
-- `summary`: two or three sentences in `meta.lang`: what the machine is, what it trains, how sure you are and why.
-- `machine`: `name`, `brand`, `model` as you identified them, and `kind` (`plate-loaded`, `selectorized`, `cable`, `lever`, or a short word of your own).
+The lifter reads this on a phone, between sets. Keep every text field short, plain and in `meta.lang`. No dashes as punctuation, no confidence words in the text (`confidence` says that), no English terms where `meta.lang` has its own word.
+
+- `summary`: one sentence, at most about 120 characters: what the machine is and what it mainly trains. If you are not sure which machine it is, the sentence says what would make it certain (the model name on the frame, a photo).
+- `machine`: `name` (the machine's own name, short, no notes in brackets and no "probably"), `brand`, `model` as you identified them, and `kind` (`plate-loaded`, `selectorized`, `cable`, `lever`, or a short word of your own).
+- `machine.image`: the address of a photo of this machine (the image file itself, `https://…jpg`, `.png` or `.webp`) from the maker's or a shop's product page you actually opened. Only an address you saw; never build or guess one. Leave it out when you found none: the app shows a placeholder.
+- `machine.page`: the product page that photo came from, when there is one.
 - `confidence`: `high` (several independent sources agree and you found the machine itself), `medium` (the machine type is clear but sources are thin or disagree), `low` (you are not sure which machine it is, or found nothing about it).
-- `variants`: one per grip. Each has `grip` (their words, or a short name for the usual grip), `label` (a short exercise name in `meta.lang` that says machine and grip, like "Chest press, neutral grip"), `bp` (the body part the exercise is filed under), `muscles` and `why`.
+- `variants`: one per grip. Each has `grip` (their words, or a short name for the usual grip), `label` (a short exercise name in `meta.lang`, machine and grip, at most about 30 characters), `bp` (the body part the exercise is filed under), `muscles` and `why`.
 - `muscles`: each `{ "muscle": <slug>, "weight": <0 to 1> }`. The muscle doing the most work is 1. A muscle that clearly assists is about 0.3 to 0.6. Leave out stabilisers that only hold position. Use only these slugs: trapezius, front-delts, side-delts, rear-delts, chest, lats, upper-back, serratus, biceps, triceps, forearm, abs, obliques, lower-back, gluteal, quadriceps, hamstring, adductors, hip-flexors, calves, tibialis.
-- `why`: one or two sentences per variant on what drives the split (the path, the grip, what lifters report). Do not paste URLs: the app shows the pages you read.
-- `cautions`: optional, at most a few short lines about setup that changes the work (seat height, back pad, range), or about safety. Never a diagnosis.
+- `why`: one sentence, at most about 100 characters, on what drives the split. Do not paste URLs: the app shows the pages you read.
+- `cautions`: optional, at most two, one short sentence each, only about setup that changes which muscles work (seat height, back pad, range). Never a diagnosis.
 
 ## Output
 
@@ -26,7 +30,7 @@ This lifter wants to know which muscles one specific machine in their gym loads,
   "coach_contract": 1,
   "summary": "…",
   "confidence": "medium",
-  "machine": { "name": "Shoulder press", "brand": "…", "model": "…", "kind": "plate-loaded" },
+  "machine": { "name": "Shoulder press", "brand": "…", "model": "…", "kind": "plate-loaded", "image": "https://…/shoulder-press.jpg", "page": "https://…" },
   "variants": [
     { "grip": "neutral", "label": "…", "bp": "shoulders", "muscles": [ { "muscle": "front-delts", "weight": 1 }, { "muscle": "triceps", "weight": 0.6 }, { "muscle": "side-delts", "weight": 0.4 } ], "why": "…" }
   ],

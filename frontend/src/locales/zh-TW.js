@@ -5891,7 +5891,6 @@ export default {
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "縮短一點",
   // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
-  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1 表示出力最多的肌肉。若與你在器材上的感受不符，請修改相應比例。",
   "Anything else about it? (optional)": "關於它還有什麼要說明的嗎？（選填）",
   "Brand (optional)": "品牌（選填）",
   "Fairly sure": "相當確定",
@@ -5908,4 +5907,11 @@ export default {
   "The demo can’t research machines.": "示範版無法研究器材。",
   "What is it? (e.g. seated chest press)": "這是什麼器材？（例如：坐姿推胸）",
   "the Coach finds which muscles each grip works": "教練會找出每種握法練到哪些肌肉",
+  "Add the model name on the frame or what makes it different, then search again.": "補充機架上的型號名稱或它的不同之處，然後重新搜尋。",
+  "Is this the machine you meant?": "這是你說的那台器材嗎？",
+  "Not this one": "不是這台",
+  "Open the product page": "開啟產品頁面",
+  "Setup tips": "調整建議",
+  "Why": "原因",
+  "Yes, that’s it": "對，就是這台",
 }

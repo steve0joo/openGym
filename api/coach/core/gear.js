@@ -56,6 +56,19 @@ export function cleanGearRequest(g) {
 
 const fail = errors => ({ ok: false, errors });
 
+// A picture of the machine, so the lifter can see it is the one they meant. Only an https address
+// is kept, and nothing that looks like it carries a session (no credentials in the address). A
+// wrong or dead link costs nothing: the card falls back to a placeholder when it fails to load.
+export function cleanImageUrl(v) {
+  if (typeof v !== 'string') return null;
+  const s = v.trim();
+  if (s.length > 600) return null;
+  let u;
+  try { u = new URL(s); } catch { return null; }
+  if (u.protocol !== 'https:' || u.username || u.password) return null;
+  return u.href;
+}
+
 /**
  * Judge the answer. Returns { ok:true, proposal:{ summary, machine, confidence, variants, cautions } }
  * or { ok:false, errors } for the one repair round.
@@ -116,11 +129,13 @@ export function validateGear(data, request) {
         name: clip(machine.name, MAX_FIELD) || request?.name || '',
         ...(clip(machine.brand, MAX_FIELD) || request?.brand ? { brand: clip(machine.brand, MAX_FIELD) || request.brand } : {}),
         ...(clip(machine.model, MAX_FIELD) || request?.model ? { model: clip(machine.model, MAX_FIELD) || request.model } : {}),
-        ...(clip(machine.kind, 40) ? { kind: clip(machine.kind, 40) } : {})
+        ...(clip(machine.kind, 40) ? { kind: clip(machine.kind, 40) } : {}),
+        ...(cleanImageUrl(machine.image) ? { image: cleanImageUrl(machine.image) } : {}),
+        ...(cleanImageUrl(machine.page) ? { page: cleanImageUrl(machine.page) } : {})
       },
       confidence,
       variants,
-      cautions: (Array.isArray(data.cautions) ? data.cautions : []).filter(isStr).map(x => clip(x, 400)).slice(0, 4),
+      cautions: (Array.isArray(data.cautions) ? data.cautions : []).filter(isStr).map(x => clip(x, 400)).slice(0, 3),
       ...(request ? { request } : {})
     }
   };
@@ -134,7 +149,7 @@ export const GEAR_SCHEMA = {
     coach_contract: { type: 'integer' },
     summary: STR,
     confidence: { type: 'string', enum: GEAR_CONFIDENCE },
-    machine: { type: 'object', properties: { name: STR, brand: STR, model: STR, kind: STR } },
+    machine: { type: 'object', properties: { name: STR, brand: STR, model: STR, kind: STR, image: STR, page: STR } },
     variants: {
       type: 'array',
       items: {
