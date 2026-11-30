@@ -66,6 +66,10 @@ const KO_ALIAS = {
   '힙 어덕션': '0598',
   '덤벨 인클라인 T-레이즈': '3542',
   '덤벨 인클라인 플라이': '0319',
+  // Confirmed by the lifter, 2026-11-30:
+  '케이블 로프 트라이셉 익스텐션': '0200',  // standing, high pulley, rope pushed down (not overhead)
+  '케이블 체스트 프레스': '3359',            // standing split stance, no bench, pressed straight forward
+  '머신 레그 프레스': '2267',                // seated horizontal (NewTech A-SLP); 레그 프레스 stays the 45° sled
   // The catalogue spells "머신 체스트프레스" twice (0576, 0577); the first is the one meant.
   '머신 체스트 프레스': '0576',
 }
@@ -74,13 +78,10 @@ const KO_ALIAS = {
 // (brand, grip, attachment), or the catalogue has more than one movement it could be and a
 // guess would file the history under the wrong lift. The import summary lets you pick one.
 const KO_OWN = {
-  '케이블 로프 트라이셉 익스텐션': 'upper arms',  // a rope pushdown or an overhead extension
-  '케이블 체스트 프레스': 'chest',                // seated, standing or low
   '케이블 리어 델트 플라이': 'shoulders',
   '프론트 로우': 'back',
   '원 암 머신 프리쳐 컬': 'upper arms',
   '플레이트 숄더 프레스': 'shoulders',
-  '머신 레그 프레스': 'upper legs',              // logged apart from 레그 프레스: another machine
   '머신 인클라인 벤치 프레스': 'chest',          // logged apart from 인클라인 체스트 프레스
   '맥 그립 랫 풀 다운': 'back',
   '브이 스쿼트': 'upper legs',
