@@ -328,7 +328,7 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
   <p class="api-facts">
     <span>OpenAPI 3.1.0</span>
     <span>openGym v1.4.5</span>
-    <span>178 endpoints</span>
+    <span>180 endpoints</span>
     <span>AGPL-3.0-or-later</span>
   </p>
 
@@ -3010,7 +3010,7 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
     <span class="ep-sum">Ask the Coach to research a machine</span>
   </summary>
   <div class="ep-body">
-<p>Queues a <code>gear</code> job: one machine in the lifter's gym, and the grips they use on it. The Coach looks it up (on the web, when the instance allows research and the provider can search) and answers, as a pending proposal of kind <code>gear</code>, with up to three <code>candidates</code>: machines that go by that name but differ (how they are loaded, the handles, a reverse position). Each has a <code>machine</code> (with a photo address <code>image</code> and its <code>page</code> when one was found), a one-line <code>summary</code>, its <code>confidence</code>, <code>tags</code> that tell it apart, <code>variants</code> (each a <code>grip</code>, <code>label</code>, <code>bp</code>, <code>weights</code> per muscle and <code>why</code>) and <code>cautions</code>; the proposal also carries the <code>sources</code> read. Nothing is saved by the server: the lifter picks the machine in their gym, the device turns the grips they keep into exercises of their own and resolves the proposal. The payload carries the machine only, no training data.</p>
+<p>Queues a <code>gear</code> job: one machine in the lifter's gym, and the grips they use on it. The Coach looks it up (on the web, when the instance allows research and the provider can search) and answers, as a pending proposal of kind <code>gear</code>, with up to three <code>candidates</code>: machines that go by that name but differ (how they are loaded, the handles, a reverse position). Each has a <code>machine</code> (with a photo address <code>image</code> and its <code>page</code> when one was found, and <code>photo</code>, a path on this server, when the server could fetch the picture the product page names for link previews), a one-line <code>summary</code>, its <code>confidence</code>, <code>tags</code> that tell it apart, <code>variants</code> (each a <code>grip</code>, <code>label</code>, <code>bp</code>, <code>weights</code> per muscle and <code>why</code>) and <code>cautions</code>; the proposal also carries the <code>sources</code> read. Nothing is saved by the server: the lifter picks the machine in their gym, the device turns the grips they keep into exercises of their own and resolves the proposal. The payload carries the machine only, no training data.</p>
     <p class="ep-auth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Requires a session: the cookie set at sign-in, or <code>Authorization: Bearer &lt;token&gt;</code> from mobile-app pairing.</span></p>
 
 <p class="ep-h">Request body <span class="p-hint">(JSON)</span></p><div class="ptab">
@@ -3079,6 +3079,32 @@ main.api-main .lead { color: var(--fg-2); max-width: 58ch; margin: 14px 0 0; fon
   <div class="prow rrow">
     <span class="r-code s5">503</span>
     <span class="p-desc">The Coach is not set up on this instance (switched off, or no provider connected). Every Coach route answers this rather than pretending, so an unconfigured instance renders exactly the app it was before the feature existed. <code>code</code> is <code>off</code>, the class a job refused at enqueue for the same reason carries; the app shows its own line for it.<span class="r-sig"><code>{&quot;error&quot;:&quot;the Coach is not set up on this instance&quot;}</code></span></span>
+  </div>
+    </div>
+  </div>
+</details>
+
+<details class="ep" id="op-getCoachGearPhoto">
+  <summary>
+    <span class="m get">GET</span>
+    <span class="ep-path"><code>/api/coach/gear/photo/{hash}</code><span class="ep-chip public">public</span></span>
+    <span class="ep-chev" aria-hidden="true"></span>
+    <span class="ep-sum">A machine photo the Coach's research fetched</span>
+  </summary>
+  <div class="ep-body">
+<p>After a <code>gear</code> job, the server opens each candidate's product page itself (https only, no private address, a few redirects at most), reads the picture the page names for link previews and keeps the image under its own hash; the candidate's <code>machine.photo</code> is this path. These are public product pictures, so no session is asked for (an <code>&lt;img&gt;</code> on a paired phone cannot send one). Only JPEG, PNG, WebP or GIF, sniffed from the bytes, with <code>X-Content-Type-Options: nosniff</code>, <code>Content-Security-Policy: default-src 'none'; sandbox</code> and <code>Cache-Control: public, max-age=31536000, immutable</code>. The oldest go once there are a few hundred.</p>
+    <p class="ep-auth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Public: no authentication required.</span></p>
+
+
+    <p class="ep-h">Responses</p>
+    <div class="ptab">
+  <div class="prow rrow">
+    <span class="r-code s2">200</span>
+    <span class="p-desc">The image.</span>
+  </div>
+  <div class="prow rrow">
+    <span class="r-code s4">404</span>
+    <span class="p-desc">No such photo (never fetched, or pruned).</span>
   </div>
     </div>
   </div>

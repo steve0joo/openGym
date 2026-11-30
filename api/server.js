@@ -3720,6 +3720,8 @@ const server = http.createServer(async (req, res) => {
   // The library's templates, the same way: an item id, a shared file, a person to ban.
   const lm = /^\/api\/shared\/media\/([0-9a-f]{64})$/.exec(url.pathname);
   if (lm) { key = req.method + ' /api/shared/media/{hash}'; req.mediaHash = lm[1]; }
+  const gp = /^\/api\/coach\/gear\/photo\/([0-9a-f]{64})$/.exec(url.pathname);
+  if (gp) { key = req.method + ' /api/coach/gear/photo/{hash}'; req.gearPhoto = gp[1]; }
   const li = /^\/api\/(admin\/)?shared\/(s_[a-z2-7]{16})(\/import|\/report)?$/.exec(url.pathname);
   if (li && !(li[1] && li[3])) { key = `${req.method} /api/${li[1] || ''}shared/{id}${li[3] || ''}`; req.itemId = li[2]; }
   const lc = /^\/api\/calendar\/(ogt_[A-Za-z0-9_-]{43})\.ics$/.exec(url.pathname);

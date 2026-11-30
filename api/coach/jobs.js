@@ -29,6 +29,7 @@ import { handleFor } from './handle.js';
 import { fetchFor } from './node-fetch.js';
 import { privilegeRefusal, unprivilegedIds } from './adapters/spawn.js';
 import { cohortForPayload, invalidate as invalidateCohort } from './cohort.js';
+import { createGearPhotos } from './gear-photos.js';
 
 // The prompt assembly, the plan fingerprint and the invoke→parse→validate→repair loop all
 // live in ./core now, where the phone can import them too. Re-exported so nothing that
@@ -49,6 +50,17 @@ const HISTORY_MAX = 20;
 /* ---------- per-user store ---------- */
 
 const safe = uid => String(uid).replace(/[^a-zA-Z0-9_-]/g, '');
+// Machine photos for the `gear` job, fetched by this server from the product pages (gear-photos.js).
+export const gearPhotos = createGearPhotos({ dir: path.join(COACH_DIR, 'gear-photos') });
+const GEAR_PHOTO_BUDGET_MS = 15000;
+// Photos are a nicety: past the budget the card shows without them (and its link stands in).
+async function withGearPhotos(result) {
+  let timer;
+  const late = new Promise(resolve => { timer = setTimeout(() => resolve(result), GEAR_PHOTO_BUDGET_MS); timer.unref?.(); });
+  try { return await Promise.race([gearPhotos.attach(result).catch(() => result), late]); }
+  finally { clearTimeout(timer); }
+}
+
 const userFile = uid => path.join(COACH_DIR, safe(uid) + '.json');
 const EMPTY = { daily: null, current: null, pending: null, history: [] };
 
@@ -434,6 +446,7 @@ async function execute(job) {
     }
     // A question whose answer is a plan or a change-set (core/ask-actions.js) waits as that kind.
     const kind = attempt.kind || job.kind;
+    if (kind === 'gear' && !ctl.signal.aborted) attempt.result = await withGearPhotos(attempt.result);
     const pending = {
       id: job.id,
       kind,

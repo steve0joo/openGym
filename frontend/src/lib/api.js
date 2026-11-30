@@ -146,6 +146,10 @@ export function beacon(path, body) {
    answer allows it for GET and PUT); both refuse to run on a phone without a server, like api(). */
 
 const mediaUrl = path => (remoteBase ? remoteBase + path : appBase().replace(/\/$/, '') + path)
+// The full address of a file this server hands out with no session (a machine photo the Coach's
+// research fetched, api/coach/gear-photos.js), for an <img>: the paired server on a phone, this
+// origin under its base path on the web.
+export const publicUrl = path => mediaUrl(path)
 const mediaHeaders = remoteHeaders
 const notPaired = () => failure(t('This phone is not connected to a server.'), 'not-paired', 0)
 const timedOut = () => failure(t('The server did not answer in time.'), 'timeout')

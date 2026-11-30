@@ -19,6 +19,7 @@ import { EXIDX } from '../lib/exercises.js'
 import { MUSCLE_NAME, inMuscleOrder } from '../lib/muscles.js'
 import { saveGear } from '../lib/gear.js'
 import { useCoachStatus, requestGear, resolvePending, jobErrorText, isDeclined } from '../lib/coach-api.js'
+import { publicUrl } from '../lib/api.js'
 import { Sources } from './CoachActions.jsx'
 import Icon from './Icon.jsx'
 import { Button, Check, Segmented, TextField } from './ui.jsx'
@@ -41,11 +42,20 @@ export const lookUrl = m => {
 
 /** The machine as a picture: the photo the Coach found, or, when there is none or it fails, a
  *  short band that opens the product page or a photo search. */
+// The photos to try, best first: the one this server fetched from the product page
+// (api/coach/gear-photos.js), then the address the Coach gave, which a maker's site often refuses.
+export const photoSources = m => [
+  typeof m?.photo === 'string' && /^\/api\/coach\/gear\/photo\/[0-9a-f]{64}$/.test(m.photo) ? publicUrl(m.photo) : null,
+  m?.image || null
+].filter(Boolean)
+
 function GearPhoto({ m, className = 'gear-pic' }) {
-  const src = m?.image
-  const [failed, setFailed] = useState(false)
-  useEffect(() => { setFailed(false) }, [src])
-  if (src && !failed) return <div className={className}><img src={src} alt={m?.name || ''} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} /></div>
+  const list = photoSources(m)
+  const key = list.join(' ')
+  const [tried, setTried] = useState(0)
+  useEffect(() => { setTried(0) }, [key])
+  const src = list[tried]
+  if (src) return <div className={className}><img key={src} src={src} alt={m?.name || ''} loading="lazy" referrerPolicy="no-referrer" onError={() => setTried(i => i + 1)} /></div>
   const href = lookUrl(m)
   const inner = <><Icon name="machine" /><span>{m?.page ? t('See it on the product page') : t('Search for photos')}</span>{href && <Icon name="link" />}</>
   return href

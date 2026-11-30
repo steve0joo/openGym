@@ -29,6 +29,7 @@ vi.mock('../lib/coach-api.js', () => ({
   isDeclined: e => e?.code === 'declined',
 }))
 vi.mock('../coach.css', () => ({}))
+vi.mock('../lib/api.js', () => ({ publicUrl: p => 'https://srv.example' + p }))
 
 const api = await import('../lib/coach-api.js')
 const { default: GearSheet } = await import('./GearSheet.jsx')
@@ -102,6 +103,24 @@ describe('GearSheet', () => {
     render(<GearSheet close={() => {}} />)
     act(() => { host.querySelector('.gear-pic img').dispatchEvent(new Event('error')) })
     expect(host.querySelector('a.gear-pic.ph')).not.toBeNull()
+  })
+
+  it('shows the photo this server fetched first, then the Coach\'s address, then the link', () => {
+    const photo = '/api/coach/gear/photo/' + 'a'.repeat(64)
+    mocks.pending = proposal([cand({ photo })])
+    render(<GearSheet close={() => {}} />)
+    const img = () => host.querySelector('.gear-pic img')
+    expect(img().getAttribute('src')).toBe('https://srv.example' + photo)
+    act(() => { img().dispatchEvent(new Event('error')) })
+    expect(img().getAttribute('src')).toBe('https://example.com/press.jpg')
+    act(() => { img().dispatchEvent(new Event('error')) })
+    expect(host.querySelector('a.gear-pic.ph')).not.toBeNull()
+  })
+
+  it('takes no photo path that is not this server\'s', async () => {
+    const { photoSources } = await import('./GearSheet.jsx')
+    expect(photoSources({ photo: 'https://evil.example/x.jpg' })).toEqual([])
+    expect(photoSources({ photo: '/api/coach/gear/photo/../../data' })).toEqual([])
   })
 
   it('goes back to the form, filled in, when the machine is not listed', () => {

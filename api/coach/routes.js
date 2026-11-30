@@ -4,6 +4,7 @@
  * are closures over the db and the session secret, and passing them in keeps this module free
  * of a cycle (and trivially testable against fakes).
  */
+import fs from 'node:fs';
 import { candidatesFor, discoverLocal } from './core/local-discovery.js';
 import * as cfgStore from './config.js';
 import * as jobs from './jobs.js';
@@ -149,6 +150,25 @@ export function coachRoutes({ json, readBody, readSession, requireAdmin }) {
         const job = jobs.enqueue(user.id, { kind: 'gear', lang: body.lang, gear: request });
         json(res, 202, { job });
       } catch (e) { failEnqueue(res, e); }
+    },
+
+    // A machine photo the research fetched (gear-photos.js). Public product pictures named by their
+    // own hash, so no session is asked for: an <img> on a paired phone cannot send one.
+    'GET /api/coach/gear/photo/{hash}': async (req, res) => {
+      const f = jobs.gearPhotos.file(req.gearPhoto);
+      if (!f) return json(res, 404, { error: 'not found' });
+      let data;
+      try { data = fs.readFileSync(f.path); } catch { return json(res, 404, { error: 'not found' }); }
+      res.writeHead(200, {
+        'Content-Type': f.mime,
+        'Content-Length': String(data.length),
+        'Cache-Control': 'public, max-age=31536000, immutable',
+        'X-Content-Type-Options': 'nosniff',
+        'Content-Security-Policy': "default-src 'none'; sandbox",
+        'Cross-Origin-Resource-Policy': 'cross-origin',
+        'X-Robots-Tag': 'noindex'
+      });
+      res.end(data);
     },
 
     // "Ask the Coach" on an exercise mid-workout (the `adapt` job): up to six changes to the
