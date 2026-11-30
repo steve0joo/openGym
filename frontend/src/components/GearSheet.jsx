@@ -2,11 +2,12 @@
 // brand and model if you know them, and the grips you use. The Coach looks it up (lifters on
 // Reddit, trainers and coaches, the maker's page) and answers which muscles each grip loads.
 //
-// The answer is read on a phone between sets, so it leads with the one question that matters
-// first: is this the machine you meant? A photo (or a placeholder when the Coach found none),
-// the name and one line. Only after "Yes, that's it" come the grips, each a few muscle bars; the
-// reasons, setup tips and sources stay folded until asked for. "Not this one" goes back to the
-// form with what was typed, so a model name or a detail can be added and the search run again.
+// One name often covers different machines (a plate-loaded pec deck and one on a stack), and they
+// do not work the same muscles. So the answer opens as a short list: each machine the Coach found
+// with a large photo (or a placeholder), its name, brand and model, and a few tags that tell them
+// apart. "This is it" opens that one: the photo again, one line, and a card per grip with muscle
+// bars; the reasons, setup tips and sources stay folded. "The machine I mean isn't here" goes back
+// to the form with what was typed, so a model name can be added and the search run again.
 //
 // Only what you save becomes an exercise of your own (lib/gear.js). Same door as every Coach job
 // (lib/coach-api.js); only the machine goes along, never training data.
@@ -30,14 +31,12 @@ const muscleName = m => t(MUSCLE_NAME[m] || m)
 const byWeight = weights => inMuscleOrder(Object.keys(weights || {})).sort((a, b) => (weights[b] || 0) - (weights[a] || 0))
 
 /** The machine as a picture: the photo the Coach found, or a placeholder when there is none or it fails. */
-function GearPhoto({ src, alt }) {
+function GearPhoto({ src, alt, className = 'gear-pic' }) {
   const [failed, setFailed] = useState(false)
   useEffect(() => { setFailed(false) }, [src])
-  return <div className="gear-photo">
-    {src && !failed
-      ? <img src={src} alt={alt} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} />
-      : <div className="gear-photo-ph" aria-hidden="true"><Icon name="machine" /></div>}
-  </div>
+  return src && !failed
+    ? <div className={className}><img src={src} alt={alt} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} /></div>
+    : <div className={className + ' ph'}><div className="gear-ph"><Icon name="machine" /><span>{t('No photo')}</span></div></div>
 }
 
 /** A share as four bars, read at a glance. */
@@ -45,13 +44,53 @@ const Bars = ({ w }) => <span className="gear-bars" aria-hidden="true">
   {[1, 2, 3, 4].map(i => <i key={i} className={w * 4 >= i - 0.01 ? 'on' : ''} />)}
 </span>
 
-/** The answer: is it this machine, then one compact card per grip. */
+// The answer's machines. An answer from before the candidate list (one machine at its top level)
+// reads as a list of one.
+export const candidatesOf = p => (Array.isArray(p?.candidates) ? p.candidates
+  : p?.machine ? [{ machine: p.machine, summary: p.summary, confidence: p.confidence, tags: [], variants: p.variants || [], cautions: p.cautions || [] }] : [])
+const subOf = m => [m?.brand, m?.model].filter(Boolean).join(' · ')
+
+/** The answer: the machines that go by this name, then the one picked in detail. */
 export function GearProposal({ p, onDone, onWrong }) {
+  const list = candidatesOf(p)
+  const [pick, setPick] = useState(null)
+  const finish = first => { try { onDone?.(first) } catch { /* the sheet may be gone */ } }
+  const dismiss = () => { resolvePending({ dismissed: true }).catch(() => {}); finish(null) }
+  const wrong = () => {
+    resolvePending({ dismissed: true }).catch(() => {})
+    if (onWrong) onWrong(p.request || { name: list[0]?.machine?.name || '' }); else finish(null)
+  }
+  if (pick != null && list[pick]) {
+    return <GearMachine key={pick} p={p} c={list[pick]} onBack={list.length > 1 ? () => setPick(null) : null} onDone={finish} onDismiss={dismiss} />
+  }
+  const asked = p.request?.name || list[0]?.machine?.name || ''
+  return <div className="pcard gear-card">
+    <div className="pcard-eyebrow">{t('Machine research')}</div>
+    <h2 className="gear-h">{t('Machines named “{0}”', asked)}</h2>
+    <p className="gear-lead">{t('The same name can mean different machines that work different muscles. Pick the one in your gym.')}</p>
+    {list.map((c, i) => <div key={i} className="gear-cand">
+      <GearPhoto src={c.machine?.image} alt={c.machine?.name || ''} />
+      <div className="gear-cand-b">
+        <div className="gear-cand-n">{c.machine?.name}</div>
+        {!!subOf(c.machine) && <div className="gear-sub">{subOf(c.machine)}</div>}
+        {(c.tags || []).length > 0 && <div className="gear-tags">
+          {c.tags.map((tg, j) => <span key={j} className="gear-tag"><b>{tg.key}</b>{tg.value}</span>)}
+        </div>}
+        <Button className="gear-this" icon="check" onClick={() => setPick(i)}>{t('This is it')}</Button>
+      </div>
+    </div>)}
+    <Button variant="ghost" className="gear-none" onClick={wrong}>{t('The machine I mean isn’t here')}</Button>
+  </div>
+}
+
+const CONF_LABEL = c => (CONFIDENCE[c] || CONFIDENCE.low)()
+
+/** One machine, picked: its photo large, one line, and a compact card per grip. */
+function GearMachine({ p, c, onBack, onDone, onDismiss }) {
   const update = useStore(s => s.update)
   const toast = useUI(s => s.toast)
-  const variants = p.variants || []
-  const m = p.machine || {}
-  const [sure, setSure] = useState(false)
+  const variants = c.variants || []
+  const m = c.machine || {}
   const [editing, setEditing] = useState(null)   // the grip whose shares are open
   const [keep, setKeep] = useState(() => new Set(variants.map(v => v.grip)))
   const [names, setNames] = useState(() => Object.fromEntries(variants.map(v => [v.grip, v.label || ''])))
@@ -61,83 +100,68 @@ export function GearProposal({ p, onDone, onWrong }) {
   const toggle = g => setKeep(s => { const n = new Set(s); n.has(g) ? n.delete(g) : n.add(g); return n })
   const setShare = (g, mu, w) => setShares(s => ({ ...s, [g]: { ...s[g], [mu]: w } }))
   const kept = variants.filter(v => keep.has(v.grip) && Object.values(shares[v.grip] || {}).some(w => w > 0))
-  const title = [m.brand, m.model || m.name].filter(Boolean).join(' ') || m.name || ''
 
-  const finish = first => { try { onDone?.(first) } catch { /* the sheet may be gone */ } }
   const save = () => {
-    if (!kept.length) { dismiss(); return }
+    if (!kept.length) { onDismiss(); return }
     let made = { created: [], updated: [] }
-    update(s => { made = saveGear(s, p, kept.map(v => ({ grip: v.grip, name: names[v.grip], weights: shares[v.grip] }))) })
+    update(s => { made = saveGear(s, { ...c, sources: p.sources }, kept.map(v => ({ grip: v.grip, name: names[v.grip], weights: shares[v.grip] }))) })
     const ids = [...made.created, ...made.updated]
     resolvePending({ accepted: ids, rejected: variants.filter(v => !keep.has(v.grip)).map(v => v.grip) }).catch(() => {})
     toast(made.created.length ? t('Added to your exercises') : t('Saved'))
-    finish(EXIDX[ids[0]] || null)
-  }
-  const dismiss = () => { resolvePending({ dismissed: true }).catch(() => {}); finish(null) }
-  const wrong = () => {
-    resolvePending({ dismissed: true }).catch(() => {})
-    if (onWrong) onWrong(p.request || { name: m.name || '' }); else finish(null)
+    onDone(EXIDX[ids[0]] || null)
   }
 
   return <div className="pcard gear-card">
-    <div className="gear-id">
-      <GearPhoto src={m.image} alt={title} />
-      <div className="grow">
-        <div className="pcard-eyebrow">{t('Machine research')}</div>
-        <h2 className="gear-title">{title}</h2>
-        <span className={'gear-conf ' + (p.confidence || 'low')}>{(CONFIDENCE[p.confidence] || CONFIDENCE.low)()}</span>
-      </div>
+    <div className="pcard-eyebrow">{t('Machine research')}</div>
+    <h2 className="gear-h">{m.name}</h2>
+    {!!subOf(m) && <div className="gear-sub">{subOf(m)}</div>}
+    <GearPhoto src={m.image} alt={m.name || ''} className="gear-hero" />
+    <div className="gear-meta">
+      <span className={'gear-conf ' + (c.confidence || 'low')}>{CONF_LABEL(c.confidence)}</span>
+      {onBack && <button type="button" className="gear-link" onClick={onBack}>{t('See the other candidates')}</button>}
+      {m.page && <a className="gear-link" href={m.page} target="_blank" rel="noopener noreferrer">{t('Open the product page')}</a>}
     </div>
-    {!!p.summary && <p className="gear-sum">{p.summary}</p>}
-    {m.page && <a className="gear-page small" href={m.page} target="_blank" rel="noopener noreferrer">{t('Open the product page')} <Icon name="chevronRight" /></a>}
-
-    {!sure
-      ? <div className="gear-ask">
-        <div className="gear-ask-q">{t('Is this the machine you meant?')}</div>
-        <div className="gear-ask-b">
-          <Button variant="primary" icon="check" onClick={() => setSure(true)}>{t('Yes, that’s it')}</Button>
-          <Button onClick={wrong}>{t('Not this one')}</Button>
+    {!!c.summary && <p className="gear-lead">{c.summary}</p>}
+    <div className="gear-sec">{t('Muscles by grip')}</div>
+    {variants.map(v => {
+      const w = shares[v.grip] || {}
+      const open = editing === v.grip
+      return <div key={v.grip} className={'gear-var' + (keep.has(v.grip) ? '' : ' off')}>
+        <div className="gear-var-hd">
+          <Check checked={keep.has(v.grip)} onChange={() => toggle(v.grip)} label={names[v.grip] || v.grip} />
+          {open
+            ? <TextField className="gear-name" value={names[v.grip] || ''} maxLength={100} aria-label={t('Exercise name')}
+              onChange={e => setNames(n => ({ ...n, [v.grip]: e.target.value }))} />
+            : <div className="gear-var-t">{names[v.grip] || v.grip}</div>}
+          <button type="button" className="gear-edit" aria-pressed={open} aria-label={t('Edit')}
+            onClick={() => setEditing(open ? null : v.grip)}><Icon name={open ? 'check' : 'pencil'} /></button>
         </div>
+        {open
+          ? byWeight(w).map(mu => <div key={mu} className="gear-share">
+            <span className="gear-share-n">{muscleName(mu)}</span>
+            <Segmented className="gear-seg" value={nearest(w[mu])} onChange={x => setShare(v.grip, mu, x)}
+              options={SHARES.map(x => ({ value: x, label: x === 0 ? '0' : String(x).replace(/^0/, '') }))} />
+          </div>)
+          : <div className="gear-muscles">
+            {byWeight(w).filter(mu => w[mu] > 0).map(mu => <span key={mu} className="gear-mu"><span>{muscleName(mu)}</span><Bars w={w[mu]} /></span>)}
+          </div>}
+        {!!v.why && <details className="gear-more gear-why"><summary>{t('Why')}</summary><p>{v.why}</p></details>}
       </div>
-      : <>
-        {variants.map(v => {
-          const w = shares[v.grip] || {}
-          const open = editing === v.grip
-          return <div key={v.grip} className={'gear-var' + (keep.has(v.grip) ? '' : ' off')}>
-            <div className="gear-var-hd">
-              <Check checked={keep.has(v.grip)} onChange={() => toggle(v.grip)} label={names[v.grip] || v.grip} />
-              {open
-                ? <TextField className="gear-name" value={names[v.grip] || ''} maxLength={100} aria-label={t('Exercise name')}
-                  onChange={e => setNames(n => ({ ...n, [v.grip]: e.target.value }))} />
-                : <div className="gear-var-t">{names[v.grip] || v.grip}</div>}
-              <button type="button" className="gear-edit" aria-pressed={open} aria-label={t('Edit')}
-                onClick={() => setEditing(open ? null : v.grip)}><Icon name={open ? 'check' : 'pencil'} /></button>
-            </div>
-            {open
-              ? byWeight(w).map(mu => <div key={mu} className="gear-share">
-                <span className="gear-share-n">{muscleName(mu)}</span>
-                <Segmented className="gear-seg" value={nearest(w[mu])} onChange={x => setShare(v.grip, mu, x)}
-                  options={SHARES.map(x => ({ value: x, label: x === 0 ? '0' : String(x).replace(/^0/, '') }))} />
-              </div>)
-              : <div className="gear-muscles">
-                {byWeight(w).filter(mu => w[mu] > 0).map(mu => <span key={mu} className="gear-mu"><span>{muscleName(mu)}</span><Bars w={w[mu]} /></span>)}
-              </div>}
-            {!!v.why && <details className="gear-more"><summary>{t('Why')}</summary><p>{v.why}</p></details>}
-          </div>
-        })}
-        {(p.cautions || []).length > 0 && <details className="gear-more gear-tips">
-          <summary>{t('Setup tips')} · {p.cautions.length}</summary>
-          {p.cautions.map((c, i) => <p key={i}>{c}</p>)}
-        </details>}
-        {(p.sources || []).length > 0 && <details className="gear-more">
-          <summary>{t('Sources')} · {p.sources.length}</summary>
-          <Sources list={p.sources} />
-        </details>}
-        <div className="pcard-ft">
-          <Button variant="primary" icon="check" onClick={save} disabled={!kept.length}>{t('Save')}</Button>
-          <Button onClick={dismiss}>{t('Not now')}</Button>
-        </div>
-      </>}
+    })}
+    <div className="gear-folds">
+      {(c.cautions || []).length > 0 && <details className="gear-more">
+        <summary>{t('Setup tips')} · {c.cautions.length}</summary>
+        {c.cautions.map((x, i) => <p key={i}>{x}</p>)}
+      </details>}
+      {(p.sources || []).length > 0 && <details className="gear-more">
+        <summary>{t('Sources')} · {p.sources.length}</summary>
+        <Sources list={p.sources} />
+      </details>}
+    </div>
+    <div className="gear-ft">
+      <Button variant="primary" icon="check" onClick={save} disabled={!kept.length}>{t('Save')}</Button>
+      <Button variant="ghost" onClick={onDismiss}>{t('Not now')}</Button>
+    </div>
   </div>
 }
 

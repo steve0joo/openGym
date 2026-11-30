@@ -82,13 +82,13 @@ describe('the Coach side', () => {
     expect(GEAR_MUSCLES).toEqual(MUSCLES)
   })
   it('turns an answer into weights the app saves', () => {
-    const r = validateGear({
+    const r = validateGear({ candidates: [{
       summary: 's', confidence: 'high', machine: { name: 'Leg press', kind: 'selectorized' },
       variants: [{ grip: 'feet high', bp: 'upper legs', muscles: [{ muscle: 'gluteal', weight: 0.9 }, { muscle: 'quadriceps', weight: 0.6 }], why: 'w' }]
-    }, { name: 'Leg press', grips: ['feet high'] })
+    }] }, { name: 'Leg press', grips: ['feet high'] })
     expect(r.ok).toBe(true)
     const S = { customEx: [] }
-    saveGear(S, r.proposal, [{ grip: 'feet high' }], { id, now: 1 })
+    saveGear(S, r.proposal.candidates[0], [{ grip: 'feet high' }], { id, now: 1 })
     expect(S.customEx[0].muscleWeights).toEqual({ gluteal: 1, quadriceps: 0.65 })
   })
 })

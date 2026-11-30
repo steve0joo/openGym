@@ -69,105 +69,158 @@ export function cleanImageUrl(v) {
   return u.href;
 }
 
-/**
- * Judge the answer. Returns { ok:true, proposal:{ summary, machine, confidence, variants, cautions } }
- * or { ok:false, errors } for the one repair round.
- *
- * Each variant's muscles become a weight map: the strongest muscle is 1 and the rest are scaled
- * against it, so "chest 0.9, triceps 0.45" and "chest 1, triceps 0.5" save the same thing.
- */
-export function validateGear(data, request) {
-  if (!isMap(data)) return fail(['the answer was not an object']);
-  const errors = [];
-  if (!isStr(data.summary)) errors.push('summary is required: two or three sentences on what this machine trains and how sure you are');
-  const confidence = GEAR_CONFIDENCE.includes(data.confidence) ? data.confidence : null;
-  if (!confidence) errors.push(`confidence must be one of ${GEAR_CONFIDENCE.join(', ')}`);
-  const machine = isMap(data.machine) ? data.machine : {};
-  const rawVariants = Array.isArray(data.variants) ? data.variants : [];
-  if (!rawVariants.length) errors.push('variants must have at least one grip');
-  if (rawVariants.length > MAX_GEAR_GRIPS) errors.push(`at most ${MAX_GEAR_GRIPS} variants`);
-  const asked = (request?.grips || []).map(x => x.toLowerCase());
+// The answer is read on a phone between sets: every text has a ceiling, and an answer over it
+// goes back for the one repair round with the field named, rather than being cut mid-word.
+export const GEAR_LIMITS = Object.freeze({ name: 40, summary: 120, label: 40, why: 140, tagKey: 16, tagValue: 24, caution: 140 });
+export const MAX_GEAR_CANDIDATES = 3;
+export const MAX_GEAR_TAGS = 4;
+
+// On the repair round a text still over its ceiling is shortened here, at a word, rather than
+// failing a job whose muscles were fine: the first round asks, the second takes what came.
+let lenient = false;
+const tooLong = (errors, at, v, n) => {
+  if (!lenient && typeof v === 'string' && v.replace(/\s+/g, ' ').trim().length > n) errors.push(`${at} is longer than ${n} characters; say it shorter`);
+};
+const short = (v, n) => {
+  const s = clip(v, 4000);
+  if (s.length <= n) return s;
+  const cut = s.slice(0, n - 1);
+  const at = cut.lastIndexOf(' ');
+  return (at > n * 0.6 ? cut.slice(0, at) : cut).replace(/[\s,.;:·(]+$/, '') + '…';
+};
+
+// One machine of the answer, judged on its own: its name, picture, what tells it apart, how sure
+// the Coach is, and the muscles per grip.
+function judgeCandidate(c, at, errors) {
+  if (!isMap(c)) { errors.push(`${at} must be an object`); return null; }
+  const machine = isMap(c.machine) ? c.machine : {};
+  if (!isStr(machine.name)) errors.push(`${at}.machine.name is required`);
+  tooLong(errors, `${at}.machine.name`, machine.name, GEAR_LIMITS.name);
+  if (!isStr(c.summary)) errors.push(`${at}.summary is required: one short sentence on what it is and what it trains`);
+  tooLong(errors, `${at}.summary`, c.summary, GEAR_LIMITS.summary);
+  const confidence = GEAR_CONFIDENCE.includes(c.confidence) ? c.confidence : null;
+  if (!confidence) errors.push(`${at}.confidence must be one of ${GEAR_CONFIDENCE.join(', ')}`);
+  const tags = (Array.isArray(c.tags) ? c.tags : []).slice(0, MAX_GEAR_TAGS).map((t, j) => {
+    if (!isMap(t) || !isStr(t.key) || !isStr(t.value)) { errors.push(`${at}.tags[${j}] needs a key and a value`); return null; }
+    tooLong(errors, `${at}.tags[${j}].key`, t.key, GEAR_LIMITS.tagKey);
+    tooLong(errors, `${at}.tags[${j}].value`, t.value, GEAR_LIMITS.tagValue);
+    return { key: short(t.key, GEAR_LIMITS.tagKey), value: short(t.value, GEAR_LIMITS.tagValue) };
+  }).filter(Boolean);
+  const rawVariants = Array.isArray(c.variants) ? c.variants : [];
+  if (!rawVariants.length) errors.push(`${at}.variants must have at least one grip`);
+  if (rawVariants.length > MAX_GEAR_GRIPS) errors.push(`${at}: at most ${MAX_GEAR_GRIPS} variants`);
   const variants = [];
   rawVariants.slice(0, MAX_GEAR_GRIPS).forEach((v, i) => {
-    const at = `variants[${i}]`;
-    if (!isMap(v)) { errors.push(`${at} must be an object`); return; }
+    const vat = `${at}.variants[${i}]`;
+    if (!isMap(v)) { errors.push(`${vat} must be an object`); return; }
     const grip = clip(v.grip, 60);
-    if (!grip) errors.push(`${at}.grip is required (the grip or handle position, in the lifter's words when they gave one)`);
+    if (!grip) errors.push(`${vat}.grip is required (the grip or handle position, in the lifter's words when they gave one)`);
     const bp = GEAR_BODY_PARTS.includes(v.bp) ? v.bp : null;
-    if (!bp) errors.push(`${at}.bp must be one of ${GEAR_BODY_PARTS.join(', ')}`);
-    const list = Array.isArray(v.muscles) ? v.muscles : [];
+    if (!bp) errors.push(`${vat}.bp must be one of ${GEAR_BODY_PARTS.join(', ')}`);
+    tooLong(errors, `${vat}.label`, v.label, GEAR_LIMITS.label);
+    tooLong(errors, `${vat}.why`, v.why, GEAR_LIMITS.why);
     const weights = {};
-    list.forEach((m, j) => {
+    (Array.isArray(v.muscles) ? v.muscles : []).forEach((m, j) => {
       const slug = isMap(m) && typeof m.muscle === 'string' ? m.muscle.trim().toLowerCase() : '';
       const w = isMap(m) ? Number(m.weight) : NaN;
-      if (!GEAR_MUSCLES.includes(slug)) { errors.push(`${at}.muscles[${j}].muscle "${slug}" is not one of ${GEAR_MUSCLES.join(', ')}`); return; }
-      if (!(w > 0 && w <= 1)) { errors.push(`${at}.muscles[${j}].weight must be above 0 and at most 1`); return; }
+      if (!GEAR_MUSCLES.includes(slug)) { errors.push(`${vat}.muscles[${j}].muscle "${slug}" is not one of ${GEAR_MUSCLES.join(', ')}`); return; }
+      if (!(w > 0 && w <= 1)) { errors.push(`${vat}.muscles[${j}].weight must be above 0 and at most 1`); return; }
       weights[slug] = Math.max(weights[slug] || 0, w);
     });
     const slugs = Object.keys(weights);
-    if (!slugs.length) errors.push(`${at}.muscles must name at least one muscle`);
-    if (slugs.length > MAX_GEAR_MUSCLES) errors.push(`${at}.muscles: at most ${MAX_GEAR_MUSCLES}, keep the ones that do real work`);
+    if (!slugs.length) errors.push(`${vat}.muscles must name at least one muscle`);
+    if (slugs.length > MAX_GEAR_MUSCLES) errors.push(`${vat}.muscles: at most ${MAX_GEAR_MUSCLES}, keep the ones that do real work`);
     const top = Math.max(0, ...Object.values(weights));
     const scaled = Object.fromEntries(Object.entries(weights)
       .map(([k, w]) => [k, Math.round((w / top) * 20) / 20])
       .filter(([, w]) => w > 0)
       .sort((a, b) => b[1] - a[1] || GEAR_MUSCLES.indexOf(a[0]) - GEAR_MUSCLES.indexOf(b[0]))
       .slice(0, MAX_GEAR_MUSCLES));
-    variants.push({ grip, label: clip(v.label, MAX_FIELD) || grip, bp, weights: scaled, why: clip(v.why, 600) });
+    variants.push({ grip, label: short(v.label, GEAR_LIMITS.label) || grip, bp, weights: scaled, why: short(v.why, GEAR_LIMITS.why) });
   });
-  // Every grip they asked about gets an answer; a missing one would be saved as nothing.
-  const answered = variants.map(v => v.grip.toLowerCase());
-  asked.filter(g => !answered.includes(g)).forEach(g => errors.push(`the lifter asked about the grip "${g}" and it has no variant; answer it, or say in its "why" that it is the same as another`));
-  const dup = answered.find((g, i) => answered.indexOf(g) !== i);
-  if (dup) errors.push(`the grip "${dup}" appears twice`);
-  if (errors.length) return fail(errors);
+  const grips = variants.map(v => v.grip.toLowerCase());
+  const dup = grips.find((g, i) => grips.indexOf(g) !== i);
+  if (dup) errors.push(`${at}: the grip "${dup}" appears twice`);
+  const cautions = (Array.isArray(c.cautions) ? c.cautions : []).filter(isStr).slice(0, 2);
+  cautions.forEach((x, j) => tooLong(errors, `${at}.cautions[${j}]`, x, GEAR_LIMITS.caution));
   return {
-    ok: true,
-    proposal: {
-      summary: clip(data.summary, 2000),
-      machine: {
-        name: clip(machine.name, MAX_FIELD) || request?.name || '',
-        ...(clip(machine.brand, MAX_FIELD) || request?.brand ? { brand: clip(machine.brand, MAX_FIELD) || request.brand } : {}),
-        ...(clip(machine.model, MAX_FIELD) || request?.model ? { model: clip(machine.model, MAX_FIELD) || request.model } : {}),
-        ...(clip(machine.kind, 40) ? { kind: clip(machine.kind, 40) } : {}),
-        ...(cleanImageUrl(machine.image) ? { image: cleanImageUrl(machine.image) } : {}),
-        ...(cleanImageUrl(machine.page) ? { page: cleanImageUrl(machine.page) } : {})
-      },
-      confidence,
-      variants,
-      cautions: (Array.isArray(data.cautions) ? data.cautions : []).filter(isStr).map(x => clip(x, 400)).slice(0, 3),
-      ...(request ? { request } : {})
-    }
+    machine: {
+      name: short(machine.name, GEAR_LIMITS.name),
+      ...(clip(machine.brand, MAX_FIELD) ? { brand: clip(machine.brand, MAX_FIELD) } : {}),
+      ...(clip(machine.model, MAX_FIELD) ? { model: clip(machine.model, MAX_FIELD) } : {}),
+      ...(clip(machine.kind, 40) ? { kind: clip(machine.kind, 40) } : {}),
+      ...(cleanImageUrl(machine.image) ? { image: cleanImageUrl(machine.image) } : {}),
+      ...(cleanImageUrl(machine.page) ? { page: cleanImageUrl(machine.page) } : {})
+    },
+    summary: short(c.summary, GEAR_LIMITS.summary),
+    confidence,
+    tags,
+    variants,
+    cautions: cautions.map(x => short(x, GEAR_LIMITS.caution))
   };
 }
 
+/**
+ * Judge the answer: up to three machines that go by the name the lifter gave (one plate-loaded
+ * and one on a stack are both "pec deck", and they do not work the same muscles), each with what
+ * tells it apart and its muscles per grip. The lifter picks the one in their gym.
+ *
+ * Returns { ok:true, proposal:{ candidates, request? } } or { ok:false, errors } for the one
+ * repair round. Each variant's muscles become a weight map with the strongest at 1, so "chest 0.9,
+ * triceps 0.45" and "chest 1, triceps 0.5" save the same thing.
+ */
+export function validateGear(data, request, { repair = false } = {}) {
+  if (!isMap(data)) return fail(['the answer was not an object']);
+  lenient = !!repair;
+  const errors = [];
+  const raw = Array.isArray(data.candidates) ? data.candidates : [];
+  if (!raw.length) errors.push('candidates must list at least one machine');
+  if (raw.length > MAX_GEAR_CANDIDATES) errors.push(`at most ${MAX_GEAR_CANDIDATES} candidates; keep the likeliest`);
+  const candidates = raw.slice(0, MAX_GEAR_CANDIDATES).map((c, i) => judgeCandidate(c, `candidates[${i}]`, errors)).filter(Boolean);
+  // Every grip they asked about is answered by at least one machine. Not by every one: a
+  // plate-loaded fly has no reverse position, and saying so is the right answer.
+  const asked = (request?.grips || []).map(x => x.toLowerCase());
+  const answered = new Set(candidates.flatMap(c => c.variants.map(v => v.grip.toLowerCase())));
+  asked.filter(g => !answered.has(g)).forEach(g => errors.push(`the lifter asked about the grip "${g}" and no candidate answers it`));
+  if (errors.length) return fail(errors);
+  return { ok: true, proposal: { candidates, ...(request ? { request } : {}) } };
+}
+
 const STR = { type: 'string' };
-// Flat on purpose, like core/schemas.js: muscles are a list of pairs, not a map with free keys.
+// Flat on purpose, like core/schemas.js: muscles and tags are lists of pairs, not maps with free keys.
+const VARIANT = {
+  type: 'object',
+  properties: {
+    grip: STR,
+    label: STR,
+    bp: { type: 'string', enum: GEAR_BODY_PARTS },
+    muscles: {
+      type: 'array',
+      items: { type: 'object', properties: { muscle: { type: 'string', enum: GEAR_MUSCLES }, weight: { type: 'number' } }, required: ['muscle', 'weight'] }
+    },
+    why: STR
+  },
+  required: ['grip', 'bp', 'muscles']
+};
 export const GEAR_SCHEMA = {
   type: 'object',
   properties: {
     coach_contract: { type: 'integer' },
-    summary: STR,
-    confidence: { type: 'string', enum: GEAR_CONFIDENCE },
-    machine: { type: 'object', properties: { name: STR, brand: STR, model: STR, kind: STR, image: STR, page: STR } },
-    variants: {
+    candidates: {
       type: 'array',
       items: {
         type: 'object',
         properties: {
-          grip: STR,
-          label: STR,
-          bp: { type: 'string', enum: GEAR_BODY_PARTS },
-          muscles: {
-            type: 'array',
-            items: { type: 'object', properties: { muscle: { type: 'string', enum: GEAR_MUSCLES }, weight: { type: 'number' } }, required: ['muscle', 'weight'] }
-          },
-          why: STR
+          machine: { type: 'object', properties: { name: STR, brand: STR, model: STR, kind: STR, image: STR, page: STR } },
+          summary: STR,
+          confidence: { type: 'string', enum: GEAR_CONFIDENCE },
+          tags: { type: 'array', items: { type: 'object', properties: { key: STR, value: STR }, required: ['key', 'value'] } },
+          variants: { type: 'array', items: VARIANT },
+          cautions: { type: 'array', items: STR }
         },
-        required: ['grip', 'bp', 'muscles']
+        required: ['machine', 'summary', 'confidence', 'variants']
       }
-    },
-    cautions: { type: 'array', items: STR }
+    }
   },
-  required: ['coach_contract', 'summary', 'confidence', 'variants']
+  required: ['coach_contract', 'candidates']
 };

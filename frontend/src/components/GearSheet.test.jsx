@@ -33,14 +33,20 @@ vi.mock('../coach.css', () => ({}))
 const api = await import('../lib/coach-api.js')
 const { default: GearSheet } = await import('./GearSheet.jsx')
 
-const proposal = () => ({
-  id: 'p1', kind: 'gear', summary: 'A plate-loaded shoulder press.', confidence: 'medium',
-  machine: { name: 'Shoulder press', brand: 'Arsenal', kind: 'plate-loaded', image: 'https://example.com/press.jpg' },
-  request: { name: 'Shoulder press', brand: 'Arsenal', grips: ['neutral', 'overhand'] },
+const cand = (m = {}, extra = {}) => ({
+  machine: { name: 'Shoulder press', brand: 'Arsenal', model: 'R1', kind: 'plate-loaded', image: 'https://example.com/press.jpg', ...m },
+  summary: 'A plate-loaded shoulder press.', confidence: 'medium',
+  tags: [{ key: 'Loading', value: 'Plates' }, { key: 'Handles', value: 'Two' }],
   variants: [
     { grip: 'neutral', label: 'Shoulder press, neutral', bp: 'shoulders', weights: { 'front-delts': 1, triceps: 0.5 }, why: 'Elbows forward.' },
     { grip: 'overhand', label: 'Shoulder press, overhand', bp: 'shoulders', weights: { 'front-delts': 1, 'side-delts': 0.6 }, why: 'Elbows out.' },
   ],
+  cautions: ['Seat at shoulder height.'],
+  ...extra,
+})
+const proposal = (list = [cand()]) => ({
+  id: 'p1', kind: 'gear', candidates: list,
+  request: { name: 'Shoulder press', brand: 'Arsenal', grips: ['neutral', 'overhand'] },
   sources: [{ url: 'https://www.reddit.com/r/weightroom/a', title: 'thread' }],
 })
 
@@ -69,29 +75,28 @@ describe('GearSheet', () => {
     expect(api.requestGear).toHaveBeenCalledWith({ name: 'Shoulder press', brand: 'Arsenal', model: '', grips: ['neutral', 'overhand'], note: '' })
   })
 
-  it('asks first whether it is the right machine, with its photo', () => {
-    mocks.pending = proposal()
+  it('lists the machines of that name, each with its photo and what tells it apart', () => {
+    mocks.pending = proposal([cand(), cand({ name: 'Shoulder press', kind: 'selectorized', image: undefined }, { tags: [{ key: 'Loading', value: 'Stack' }] })])
     render(<GearSheet close={() => {}} />)
-    expect(host.querySelector('.gear-photo img').getAttribute('src')).toBe('https://example.com/press.jpg')
-    expect(host.textContent).toContain('Is this the machine you meant?')
+    expect(host.querySelectorAll('.gear-cand')).toHaveLength(2)
+    expect(host.querySelector('.gear-cand .gear-pic img').getAttribute('src')).toBe('https://example.com/press.jpg')
+    expect(host.querySelectorAll('.gear-cand')[1].querySelector('.gear-pic.ph')).not.toBeNull()
+    expect(host.textContent).toContain('Arsenal · R1')
+    expect(host.textContent).toContain('Stack')
     expect(host.querySelector('.gear-var')).toBeNull()
-    expect(button('Save')).toBeUndefined()
   })
 
-  it('shows a placeholder when there is no photo, or it fails to load', () => {
-    mocks.pending = { ...proposal(), machine: { name: 'Press' } }
-    render(<GearSheet close={() => {}} />)
-    expect(host.querySelector('.gear-photo-ph')).not.toBeNull()
+  it('shows a placeholder when a photo fails to load', () => {
     mocks.pending = proposal()
-    render(<GearSheet close={() => {}} key="b" />)
-    act(() => { host.querySelector('.gear-photo img').dispatchEvent(new Event('error')) })
-    expect(host.querySelector('.gear-photo-ph')).not.toBeNull()
+    render(<GearSheet close={() => {}} />)
+    act(() => { host.querySelector('.gear-pic img').dispatchEvent(new Event('error')) })
+    expect(host.querySelector('.gear-pic.ph')).not.toBeNull()
   })
 
-  it('goes back to the form, filled in, when it is not the right machine', () => {
+  it('goes back to the form, filled in, when the machine is not listed', () => {
     mocks.pending = proposal()
     render(<GearSheet close={() => {}} />)
-    click(button('Not this one'))
+    click(button('The machine I mean isn’t here'))
     expect(api.resolvePending).toHaveBeenCalledWith({ dismissed: true })
     const [name, brand, , grips] = host.querySelectorAll('input')
     expect(name.value).toBe('Shoulder press')
@@ -100,17 +105,26 @@ describe('GearSheet', () => {
     expect(host.textContent).toContain('Add the model name on the frame')
   })
 
+  it('opens the machine picked with a large photo, and can go back to the list', () => {
+    mocks.pending = proposal([cand(), cand({ name: 'Other press' })])
+    render(<GearSheet close={() => {}} />)
+    click(host.querySelectorAll('.gear-this')[1])
+    expect(host.querySelector('.gear-h').textContent).toBe('Other press')
+    expect(host.querySelector('.gear-hero img')).not.toBeNull()
+    click(button('See the other candidates'))
+    expect(host.querySelectorAll('.gear-cand')).toHaveLength(2)
+  })
+
   it('shows the grips as muscle bars, and saves the shares as changed', () => {
     mocks.pending = proposal()
     const close = vi.fn(), onSaved = vi.fn()
     render(<GearSheet close={close} onSaved={onSaved} />)
-    click(button('Yes, that’s it'))
+    click(button('This is it'))
+    expect(button('See the other candidates')).toBeUndefined()
     expect(host.querySelectorAll('.gear-var')).toHaveLength(2)
     expect(host.querySelectorAll('.gear-var')[0].querySelectorAll('.gear-mu')).toHaveLength(2)
-    // The reasons and sources stay folded.
     expect(host.querySelector('details.gear-more').open).toBe(false)
     expect(host.querySelector('a[href="https://www.reddit.com/r/weightroom/a"]')).not.toBeNull()
-    // Triceps on the neutral grip: from .5 to .75.
     click(host.querySelectorAll('.gear-edit')[0])
     const tri = [...host.querySelectorAll('.gear-share')].find(r => r.textContent.includes('Triceps'))
     click([...tri.querySelectorAll('button')].find(b => b.textContent === '.75'))
@@ -118,6 +132,7 @@ describe('GearSheet', () => {
     expect(mocks.S.customEx).toHaveLength(2)
     expect(mocks.S.customEx[0].muscleWeights).toEqual({ 'front-delts': 1, triceps: 0.75 })
     expect(mocks.S.customEx[1].muscleWeights).toEqual({ 'front-delts': 1, 'side-delts': 0.6 })
+    expect(mocks.S.customEx[0].gear.sources[0].url).toBe('https://www.reddit.com/r/weightroom/a')
     expect(api.resolvePending).toHaveBeenCalled()
     expect(close).toHaveBeenCalled()
   })
@@ -125,8 +140,15 @@ describe('GearSheet', () => {
   it('saves nothing when every grip is unticked', () => {
     mocks.pending = proposal()
     render(<GearSheet close={() => {}} />)
-    click(button('Yes, that’s it'))
-    host.querySelectorAll('.gear-var-hd input[type=checkbox], .gear-var-hd [role=checkbox], .gear-var-hd button:first-child').forEach(c => click(c))
+    click(button('This is it'))
+    host.querySelectorAll('.gear-var-hd [role=checkbox]').forEach(c => click(c))
     expect(button('Save').disabled).toBe(true)
+  })
+
+  it('reads an answer from before the candidate list as one machine', () => {
+    mocks.pending = { id: 'old', kind: 'gear', summary: 's', confidence: 'low', machine: { name: 'Old press' }, variants: cand().variants }
+    render(<GearSheet close={() => {}} />)
+    expect(host.querySelectorAll('.gear-cand')).toHaveLength(1)
+    expect(host.textContent).toContain('Old press')
   })
 })

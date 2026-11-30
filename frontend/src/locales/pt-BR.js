@@ -4335,8 +4335,11 @@ export const PT_BR_OVERRIDES = {
   "the Coach finds which muscles each grip works": "o Coach descobre quais músculos cada pegada trabalha",
   "Fairly sure": "Bem certo",
   "Add the model name on the frame or what makes it different, then search again.": "Acrescente o nome do modelo escrito na estrutura ou o que a diferencia e pesquise de novo.",
-  "Is this the machine you meant?": "É esta a máquina que você procurava?",
   "Why": "Por quê",
+  "The machine I mean isn’t here": "Minha máquina não está aqui",
+  "Muscles by grip": "Músculos por pegada",
+  "The same name can mean different machines that work different muscles. Pick the one in your gym.": "O mesmo nome pode ser máquinas diferentes que trabalham músculos diferentes. Escolha a da sua academia.",
+  "Machines named “{0}”": "Máquinas chamadas “{0}”",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

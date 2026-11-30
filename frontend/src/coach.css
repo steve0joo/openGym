@@ -390,45 +390,60 @@
 /* Your own exercise keeps the casing you typed (views/CoachChat.jsx). */
 .pcard-ex-n.nocap,.ins-row-n.nocap{text-transform:none}
 
-/* Machine research (components/GearSheet.jsx): a muscle and its share, on one line. */
-.gear-card .field { margin: 2px 0 6px; }
-.gear-share { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
-.gear-share-n { flex: 0 0 34%; font-size: var(--fs-footnote); color: var(--label-2); }
-.gear-seg { flex: 1; min-width: 0; }
+/* Machine research (components/GearSheet.jsx). Read between sets: room around everything, the
+   machine's photo large, one line of text, the rest folded. */
+.gear-card { padding: 20px; }
+.gear-h { font-size: var(--fs-title3); font-weight: 700; line-height: 1.25; margin: 4px 0 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gear-sub { font-size: var(--fs-subhead); color: var(--label-2); margin-top: 2px; }
+.gear-lead { font-size: var(--fs-subhead); color: var(--label-2); line-height: 1.45; margin: 8px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 
-/* The machine first: its photo (or a placeholder), its name, how sure the Coach is. */
-.gear-id { display: flex; gap: 12px; align-items: center; }
-.gear-photo { flex: 0 0 76px; width: 76px; height: 76px; border-radius: 14px; overflow: hidden; background: var(--surface-2); }
-.gear-photo img { width: 100%; height: 100%; object-fit: cover; display: block; background: #fff; }
-.gear-photo-ph { width: 100%; height: 100%; display: grid; place-items: center; color: var(--label-2); }
-.gear-photo-ph svg { width: 34px; height: 34px; }
-.gear-title { margin: 2px 0 6px; font-size: var(--fs-title3); line-height: 1.25; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.gear-conf { display: inline-block; font-size: var(--fs-caption); padding: 2px 8px; border-radius: 99px; background: var(--surface-2); color: var(--label-2); }
+/* A photo, or the placeholder in its place. Product shots are on white, so the frame is white. */
+.gear-pic, .gear-hero { aspect-ratio: 4 / 3; background: #fff; display: grid; place-items: center; overflow: hidden; }
+.gear-pic img, .gear-hero img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.gear-pic.ph, .gear-hero.ph { background: var(--surface-2); }
+.gear-ph { display: grid; justify-items: center; gap: 6px; color: var(--label-2); font-size: var(--fs-footnote); }
+.gear-ph svg { width: 48px; height: 48px; }
+.gear-hero { margin: 14px -20px 0; }
+
+/* The candidates */
+.gear-cand { margin-top: 16px; border-radius: var(--r-lg); background: var(--surface-2); overflow: hidden; }
+.gear-cand .gear-pic.ph { background: var(--surface-3, rgba(120,120,128,.24)); }
+.gear-cand-b { padding: 14px 16px 16px; }
+.gear-cand-n { font-size: var(--fs-body); font-weight: 600; }
+.gear-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.gear-tag { font-size: var(--fs-footnote); padding: 4px 10px; border-radius: 99px; background: var(--surface); }
+.gear-tag b { font-weight: 500; color: var(--label-2); margin-right: 4px; }
+.gear-this { width: 100%; margin-top: 14px; }
+.gear-none { width: 100%; margin-top: 10px; }
+
+/* The machine picked */
+.gear-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 14px; }
+.gear-conf { font-size: var(--fs-caption); padding: 3px 10px; border-radius: 99px; background: var(--surface-2); color: var(--label-2); }
 .gear-conf.high { color: var(--acc); }
-.gear-sum { margin: 10px 0 0; font-size: var(--fs-footnote); color: var(--label-2); line-height: 1.45; }
-.gear-page { display: inline-flex; align-items: center; gap: 2px; margin-top: 6px; color: var(--acc); text-decoration: none; }
-.gear-page svg { width: 12px; height: 12px; }
-.gear-ask { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--sep, rgba(255,255,255,.08)); }
-.gear-ask-q { font-weight: 600; margin-bottom: 10px; }
-.gear-ask-b { display: flex; flex-direction: column; gap: 8px; }
-
-/* One grip: tick, name, muscle bars. Editing opens the steps for each muscle. */
-.gear-var { margin-top: 12px; padding: 12px 0 0; border-top: 1px solid var(--sep, rgba(255,255,255,.08)); }
-.gear-var.off { opacity: .5; }
-.gear-var-hd { display: flex; align-items: center; gap: 10px; }
-.gear-var-t { flex: 1; min-width: 0; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gear-link { font: inherit; font-size: var(--fs-subhead); color: var(--acc); background: none; border: 0; padding: 6px 0; text-decoration: none; cursor: pointer; }
+.gear-sec { font-size: var(--fs-footnote); font-weight: 600; color: var(--label-2); margin: 22px 0 2px; }
+.gear-var { padding: 16px 0; border-top: 1px solid var(--sep); }
+.gear-sec + .gear-var { border-top: 0; }
+.gear-var.off { opacity: .45; }
+.gear-var-hd { display: flex; align-items: center; gap: 12px; }
+.gear-var-t { flex: 1; min-width: 0; font-size: var(--fs-body); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gear-var-hd .gear-name { flex: 1; min-width: 0; margin: 0; }
-.gear-edit { flex: 0 0 auto; width: 34px; height: 34px; border-radius: 99px; border: 0; background: var(--surface-2); color: var(--label-2); display: grid; place-items: center; }
+.gear-edit { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 99px; border: 0; background: var(--surface-2); color: var(--label-2); display: grid; place-items: center; cursor: pointer; }
 .gear-edit svg { width: 16px; height: 16px; }
-.gear-muscles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-.gear-mu { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 99px; background: var(--surface-2); font-size: var(--fs-footnote); }
+.gear-muscles { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0 42px; }
+.gear-mu { display: inline-flex; align-items: center; gap: 8px; padding: 6px 11px; border-radius: 99px; background: var(--surface-2); font-size: var(--fs-footnote); }
 .gear-bars { display: inline-flex; gap: 2px; align-items: flex-end; }
-.gear-bars i { width: 3px; height: 10px; border-radius: 2px; background: var(--label-2); opacity: .3; }
+.gear-bars i { width: 3px; height: 11px; border-radius: 2px; background: var(--label-2); opacity: .3; }
 .gear-bars i.on { background: var(--acc); opacity: 1; }
-.gear-more { margin-top: 8px; font-size: var(--fs-footnote); color: var(--label-2); }
-.gear-more summary { cursor: pointer; color: var(--label-2); padding: 4px 0; list-style: none; }
+.gear-share { display: flex; align-items: center; gap: 10px; margin: 10px 0 0 42px; }
+.gear-share-n { flex: 0 0 30%; font-size: var(--fs-footnote); color: var(--label-2); }
+.gear-seg { flex: 1; min-width: 0; }
+.gear-more { margin-top: 6px; font-size: var(--fs-subhead); color: var(--label-2); }
+.gear-why { margin-left: 42px; }
+.gear-more summary { cursor: pointer; color: var(--label-2); padding: 8px 0; min-height: 36px; list-style: none; }
 .gear-more summary::-webkit-details-marker { display: none; }
 .gear-more summary::after { content: ' ›'; }
 .gear-more[open] summary::after { content: ' ⌄'; }
-.gear-more p { margin: 4px 0 6px; line-height: 1.45; }
-.gear-tips { margin-top: 14px; }
+.gear-more p { margin: 0 0 8px; line-height: 1.5; }
+.gear-folds { border-top: 1px solid var(--sep); padding-top: 4px; }
+.gear-ft { display: grid; gap: 6px; margin-top: 16px; }

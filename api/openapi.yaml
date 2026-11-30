@@ -4172,10 +4172,13 @@ paths:
       description: |
         Queues a `gear` job: one machine in the lifter's gym, and the grips they use on it. The
         Coach looks it up (on the web, when the instance allows research and the provider can
-        search) and answers which muscles each grip loads, as a pending proposal of kind `gear`
-        with `summary`, `machine` (with a photo address `image` and its `page` when one was found), `confidence`, `variants` (each a `grip`, `label`, `bp`,
-        `weights` per muscle and `why`), `cautions` and the `sources` it read. Nothing is saved
-        by the server: the device turns the variants the lifter keeps into exercises of their
+        search) and answers, as a pending proposal of kind `gear`, with up to three `candidates`:
+        machines that go by that name but differ (how they are loaded, the handles, a reverse
+        position). Each has a `machine` (with a photo address `image` and its `page` when one was
+        found), a one-line `summary`, its `confidence`, `tags` that tell it apart, `variants` (each
+        a `grip`, `label`, `bp`, `weights` per muscle and `why`) and `cautions`; the proposal also
+        carries the `sources` read. Nothing is saved by the server: the lifter picks the machine in
+        their gym, the device turns the grips they keep into exercises of their
         own and resolves the proposal. The payload carries the machine only, no training data.
       requestBody:
         required: true

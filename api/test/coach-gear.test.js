@@ -8,17 +8,18 @@ import { SCHEMAS } from '../coach/core/schemas.js';
 import { waitingProposal } from '../coach/core/pending.js';
 import { runPipeline } from '../coach/core/pipeline.js';
 
-const ANSWER = {
-  coach_contract: 1,
+const CAND = (m = {}) => ({
+  machine: { name: 'Shoulder press', brand: 'Arsenal', kind: 'plate-loaded', ...m },
   summary: 'A plate-loaded shoulder press.',
   confidence: 'medium',
-  machine: { name: 'Shoulder press', brand: 'Arsenal', kind: 'plate-loaded' },
+  tags: [{ key: 'Loading', value: 'Plates' }],
   variants: [
     { grip: 'neutral', label: 'Shoulder press, neutral', bp: 'shoulders', muscles: [{ muscle: 'front-delts', weight: 0.9 }, { muscle: 'triceps', weight: 0.45 }], why: 'w' },
     { grip: 'overhand', label: 'Shoulder press, overhand', bp: 'shoulders', muscles: [{ muscle: 'front-delts', weight: 1 }, { muscle: 'side-delts', weight: 0.6 }], why: 'w' }
   ],
   cautions: ['Set the seat so the handles start at shoulder height.']
-};
+});
+const ANSWER = { coach_contract: 1, candidates: [CAND()] };
 const REQUEST = { name: 'Shoulder press', brand: 'Arsenal', grips: ['neutral', 'overhand'] };
 
 test('the request is bounded and needs a name', () => {
@@ -52,22 +53,46 @@ test('it has its own prompt and schema', () => {
 test('an answer becomes weights per grip, the strongest at 1', () => {
   const r = validateGear(ANSWER, REQUEST);
   assert.equal(r.ok, true);
-  assert.deepEqual(r.proposal.variants[0].weights, { 'front-delts': 1, triceps: 0.5 });
-  assert.deepEqual(r.proposal.variants[1].weights, { 'front-delts': 1, 'side-delts': 0.6 });
-  assert.equal(r.proposal.confidence, 'medium');
-  assert.equal(r.proposal.machine.brand, 'Arsenal');
+  const [c] = r.proposal.candidates;
+  assert.deepEqual(c.variants[0].weights, { 'front-delts': 1, triceps: 0.5 });
+  assert.deepEqual(c.variants[1].weights, { 'front-delts': 1, 'side-delts': 0.6 });
+  assert.equal(c.confidence, 'medium');
+  assert.equal(c.machine.brand, 'Arsenal');
+  assert.deepEqual(c.tags, [{ key: 'Loading', value: 'Plates' }]);
+});
+
+test('machines of the same name come back as candidates, a grip answered by one of them is enough', () => {
+  const plate = { ...CAND({ name: 'Pec deck', kind: 'plate-loaded' }), variants: [CAND().variants[0]] };
+  const stack = { ...CAND({ name: 'Pec deck', kind: 'selectorized' }), variants: [CAND().variants[1]] };
+  const r = validateGear({ candidates: [plate, stack] }, REQUEST);
+  assert.equal(r.ok, true);
+  assert.equal(r.proposal.candidates.length, 2);
+  const four = validateGear({ candidates: [CAND(), CAND(), CAND(), CAND()] }, REQUEST);
+  assert.ok(four.errors.some(e => /at most 3 candidates/.test(e)));
+});
+
+test('a text over its ceiling goes back once, then is shortened at a word', () => {
+  const long = { candidates: [{ ...CAND({ name: 'Newtech Advance line pec deck fly with reverse position NT-A-PFRD' }), summary: 'word '.repeat(40) }] };
+  const first = validateGear(long, REQUEST);
+  assert.equal(first.ok, false);
+  assert.ok(first.errors.some(e => /machine\.name is longer than 40/.test(e)));
+  assert.ok(first.errors.some(e => /summary is longer than 120/.test(e)));
+  const second = validateGear(long, REQUEST, { repair: true });
+  assert.equal(second.ok, true);
+  const c = second.proposal.candidates[0];
+  assert.ok(c.machine.name.length <= 40 && c.machine.name.endsWith('…'));
+  assert.ok(c.summary.length <= 120);
+  // and the next answer is judged strictly again
+  assert.equal(validateGear(long, REQUEST).ok, false);
 });
 
 test('unknown muscles, a missing grip and bad confidence go back for repair', () => {
-  const bad = {
-    ...ANSWER, confidence: 'certain',
-    variants: [{ grip: 'neutral', bp: 'shoulders', muscles: [{ muscle: 'pecs', weight: 1 }] }]
-  };
+  const bad = { candidates: [{ ...CAND(), confidence: 'certain', variants: [{ grip: 'neutral', bp: 'shoulders', muscles: [{ muscle: 'pecs', weight: 1 }] }] }] };
   const r = validateGear(bad, REQUEST);
   assert.equal(r.ok, false);
   assert.ok(r.errors.some(e => /confidence/.test(e)));
   assert.ok(r.errors.some(e => /"pecs" is not one of/.test(e)));
-  assert.ok(r.errors.some(e => /"overhand" and it has no variant/.test(e)));
+  assert.ok(r.errors.some(e => /"overhand" and no candidate answers it/.test(e)));
 });
 
 test('the pipeline judges a gear answer and keeps the pages it read', async () => {
@@ -77,7 +102,7 @@ test('the pipeline judges a gear answer and keeps the pages it read', async () =
   };
   const r = await runPipeline({ adapter, cfg: {}, kind: 'gear', payload: { task: 'gear', gear: REQUEST } });
   assert.equal(r.ok, true);
-  assert.equal(r.result.variants.length, 2);
+  assert.equal(r.result.candidates[0].variants.length, 2);
   assert.equal(r.result.sources[0].url, 'https://www.reddit.com/r/weightroom/a');
 });
 
@@ -87,7 +112,7 @@ test('a researched machine gives back the proposal it was asked beside', () => {
 });
 
 test('a photo of the machine is kept only as an https address', () => {
-  const answer = m => validateGear({ ...ANSWER, machine: { ...ANSWER.machine, ...m } }, REQUEST).proposal.machine;
+  const answer = m => validateGear({ candidates: [CAND(m)] }, REQUEST).proposal.candidates[0].machine;
   assert.equal(answer({ image: 'https://maker.example/press.jpg', page: 'https://maker.example/press' }).image, 'https://maker.example/press.jpg');
   assert.equal(answer({ image: 'http://maker.example/press.jpg' }).image, undefined);
   assert.equal(answer({ image: 'javascript:alert(1)' }).image, undefined);
