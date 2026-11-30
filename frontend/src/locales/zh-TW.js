@@ -5913,9 +5913,10 @@ export default {
   "Why": "原因",
   "Machines named “{0}”": "名為「{0}」的器材",
   "Muscles by grip": "各握法的出力肌肉",
-  "No photo": "沒有照片",
   "See the other candidates": "查看其他候選",
   "The machine I mean isn’t here": "沒有我說的那台",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "同名的器材可能是不同的機器，練到的肌肉也不同。請選出你健身房裡的那台。",
   "This is it": "就是這台",
+  "Search for photos": "搜尋圖片",
+  "See it on the product page": "在產品頁面查看",
 }

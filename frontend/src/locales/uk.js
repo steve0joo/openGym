@@ -5917,9 +5917,10 @@ export default {
   "Why": "Чому",
   "Machines named “{0}”": "Тренажери з назвою «{0}»",
   "Muscles by grip": "М’язи за хватами",
-  "No photo": "Немає фото",
   "See the other candidates": "Інші варіанти",
   "The machine I mean isn’t here": "Мого тренажера тут немає",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Під однією назвою бувають різні тренажери, що навантажують різні м’язи. Обери той, що у твоїй залі.",
   "This is it": "Це він",
+  "Search for photos": "Знайти фото",
+  "See it on the product page": "Відкрити сторінку товару",
 }

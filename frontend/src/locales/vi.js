@@ -5886,9 +5886,10 @@ export default {
   "Why": "Vì sao",
   "Machines named “{0}”": "Các máy tên “{0}”",
   "Muscles by grip": "Cơ theo kiểu nắm",
-  "No photo": "Không có ảnh",
   "See the other candidates": "Xem các máy khác",
   "The machine I mean isn’t here": "Không có máy tôi cần",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Cùng một tên có thể là những máy khác nhau tác động cơ khác nhau. Hãy chọn máy ở phòng tập của bạn.",
   "This is it": "Chính là máy này",
+  "Search for photos": "Tìm ảnh",
+  "See it on the product page": "Xem trên trang sản phẩm",
 }

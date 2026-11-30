@@ -5886,9 +5886,10 @@ export default {
   "Why": "چرا",
   "Machines named “{0}”": "دستگاه‌هایی به نام «{0}»",
   "Muscles by grip": "عضلات بر اساس گریپ",
-  "No photo": "بدون عکس",
   "See the other candidates": "دیدن گزینه‌های دیگر",
   "The machine I mean isn’t here": "دستگاهی که منظورم است اینجا نیست",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "یک نام می‌تواند دستگاه‌های مختلفی باشد که عضلات متفاوتی را درگیر می‌کنند. دستگاه باشگاهت را انتخاب کن.",
   "This is it": "همین است",
+  "Search for photos": "جست‌وجوی عکس",
+  "See it on the product page": "دیدن در صفحهٔ محصول",
 }

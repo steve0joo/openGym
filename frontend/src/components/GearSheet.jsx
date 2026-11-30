@@ -30,13 +30,27 @@ const CONFIDENCE = { high: () => t('Sure'), medium: () => t('Fairly sure'), low:
 const muscleName = m => t(MUSCLE_NAME[m] || m)
 const byWeight = weights => inMuscleOrder(Object.keys(weights || {})).sort((a, b) => (weights[b] || 0) - (weights[a] || 0))
 
-/** The machine as a picture: the photo the Coach found, or a placeholder when there is none or it fails. */
-function GearPhoto({ src, alt, className = 'gear-pic' }) {
+// Where to look at a machine when there is no photo to show: its product page when the Coach
+// found one, otherwise an image search for its brand, model and name. Opened only on a tap, so
+// nothing about the machine leaves the app unless the lifter asks.
+export const lookUrl = m => {
+  if (m?.page) return m.page
+  const q = [m?.brand, m?.model, m?.name].filter(Boolean).join(' ').trim()
+  return q ? 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(q) : null
+}
+
+/** The machine as a picture: the photo the Coach found, or, when there is none or it fails, a
+ *  short band that opens the product page or a photo search. */
+function GearPhoto({ m, className = 'gear-pic' }) {
+  const src = m?.image
   const [failed, setFailed] = useState(false)
   useEffect(() => { setFailed(false) }, [src])
-  return src && !failed
-    ? <div className={className}><img src={src} alt={alt} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} /></div>
-    : <div className={className + ' ph'}><div className="gear-ph"><Icon name="machine" /><span>{t('No photo')}</span></div></div>
+  if (src && !failed) return <div className={className}><img src={src} alt={m?.name || ''} loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} /></div>
+  const href = lookUrl(m)
+  const inner = <><Icon name="machine" /><span>{m?.page ? t('See it on the product page') : t('Search for photos')}</span>{href && <Icon name="link" />}</>
+  return href
+    ? <a className={className + ' ph'} href={href} target="_blank" rel="noopener noreferrer"><span className="gear-ph">{inner}</span></a>
+    : <div className={className + ' ph'}><span className="gear-ph"><Icon name="machine" /></span></div>
 }
 
 /** A share as four bars, read at a glance. */
@@ -69,7 +83,7 @@ export function GearProposal({ p, onDone, onWrong }) {
     <h2 className="gear-h">{t('Machines named “{0}”', asked)}</h2>
     <p className="gear-lead">{t('The same name can mean different machines that work different muscles. Pick the one in your gym.')}</p>
     {list.map((c, i) => <div key={i} className="gear-cand">
-      <GearPhoto src={c.machine?.image} alt={c.machine?.name || ''} />
+      <GearPhoto m={c.machine} />
       <div className="gear-cand-b">
         <div className="gear-cand-n">{c.machine?.name}</div>
         {!!subOf(c.machine) && <div className="gear-sub">{subOf(c.machine)}</div>}
@@ -115,7 +129,7 @@ function GearMachine({ p, c, onBack, onDone, onDismiss }) {
     <div className="pcard-eyebrow">{t('Machine research')}</div>
     <h2 className="gear-h">{m.name}</h2>
     {!!subOf(m) && <div className="gear-sub">{subOf(m)}</div>}
-    <GearPhoto src={m.image} alt={m.name || ''} className="gear-hero" />
+    <GearPhoto m={m} className="gear-hero" />
     <div className="gear-meta">
       <span className={'gear-conf ' + (c.confidence || 'low')}>{CONF_LABEL(c.confidence)}</span>
       {onBack && <button type="button" className="gear-link" onClick={onBack}>{t('See the other candidates')}</button>}

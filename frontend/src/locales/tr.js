@@ -5920,9 +5920,10 @@ export default {
   "Why": "Neden",
   "Machines named “{0}”": "“{0}” adlı makineler",
   "Muscles by grip": "Tutuşa göre kaslar",
-  "No photo": "Fotoğraf yok",
   "See the other candidates": "Diğerlerini gör",
   "The machine I mean isn’t here": "Aradığım makine burada yok",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Aynı ad, farklı kasları çalıştıran farklı makineler olabilir. Salonundakini seç.",
   "This is it": "Bu",
+  "Search for photos": "Fotoğraf ara",
+  "See it on the product page": "Ürün sayfasında gör",
 }

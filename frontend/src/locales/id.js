@@ -5885,9 +5885,10 @@ export default {
   "Why": "Kenapa",
   "Machines named “{0}”": "Mesin bernama “{0}”",
   "Muscles by grip": "Otot per grip",
-  "No photo": "Tidak ada foto",
   "See the other candidates": "Lihat yang lain",
   "The machine I mean isn’t here": "Mesin yang saya maksud tidak ada",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Nama yang sama bisa berarti mesin berbeda yang melatih otot berbeda. Pilih yang ada di gym kamu.",
   "This is it": "Ini dia",
+  "Search for photos": "Cari foto",
+  "See it on the product page": "Lihat di halaman produk",
 }

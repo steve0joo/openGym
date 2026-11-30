@@ -5916,9 +5916,10 @@ export default {
   "Why": "Kodėl",
   "Machines named “{0}”": "Treniruokliai, vadinami „{0}“",
   "Muscles by grip": "Raumenys pagal suėmimą",
-  "No photo": "Nuotraukos nėra",
   "See the other candidates": "Žiūrėti kitus",
   "The machine I mean isn’t here": "Mano treniruoklio čia nėra",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Tas pats pavadinimas gali reikšti skirtingus treniruoklius, kurie dirba skirtingus raumenis. Pasirink esantį tavo sporto salėje.",
   "This is it": "Tai šis",
+  "Search for photos": "Ieškoti nuotraukų",
+  "See it on the product page": "Žiūrėti produkto puslapyje",
 }

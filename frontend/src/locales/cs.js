@@ -5886,9 +5886,10 @@ export default {
   "Why": "Proč",
   "Machines named “{0}”": "Stroje s názvem „{0}“",
   "Muscles by grip": "Svaly podle úchopu",
-  "No photo": "Bez fotky",
   "See the other candidates": "Zobrazit ostatní",
   "The machine I mean isn’t here": "Můj stroj tu není",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Stejný název mohou mít různé stroje, které zapojují jiné svaly. Vyber ten ze své posilovny.",
   "This is it": "To je on",
+  "Search for photos": "Hledat fotky",
+  "See it on the product page": "Zobrazit na stránce produktu",
 }

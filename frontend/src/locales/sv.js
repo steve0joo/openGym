@@ -5967,9 +5967,10 @@ export default {
   "Why": "Varför",
   "Machines named “{0}”": "Maskiner som heter ”{0}”",
   "Muscles by grip": "Muskler per grepp",
-  "No photo": "Inget foto",
   "See the other candidates": "Se de andra",
   "The machine I mean isn’t here": "Min maskin finns inte här",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Samma namn kan vara olika maskiner som tränar olika muskler. Välj den på ditt gym.",
   "This is it": "Det är den",
+  "Search for photos": "Sök efter bilder",
+  "See it on the product page": "Se den på produktsidan",
 }

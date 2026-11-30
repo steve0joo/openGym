@@ -5931,9 +5931,10 @@ export default {
   "Why": "ทำไม",
   "Machines named “{0}”": "เครื่องที่ชื่อ “{0}”",
   "Muscles by grip": "กล้ามเนื้อตามท่าจับ",
-  "No photo": "ไม่มีรูป",
   "See the other candidates": "ดูตัวเลือกอื่น",
   "The machine I mean isn’t here": "ไม่มีเครื่องที่ฉันหา",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "ชื่อเดียวกันอาจเป็นคนละเครื่องที่ใช้กล้ามเนื้อต่างกัน เลือกเครื่องที่อยู่ในยิมของคุณ",
   "This is it": "เครื่องนี้แหละ",
+  "Search for photos": "ค้นหารูปภาพ",
+  "See it on the product page": "ดูในหน้าสินค้า",
 }

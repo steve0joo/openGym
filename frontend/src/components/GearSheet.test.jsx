@@ -86,11 +86,22 @@ describe('GearSheet', () => {
     expect(host.querySelector('.gear-var')).toBeNull()
   })
 
-  it('shows a placeholder when a photo fails to load', () => {
+  it('without a photo, opens the product page, or a photo search when there is none', () => {
+    mocks.pending = proposal([cand({ image: undefined, page: 'https://maker.example/press' }), cand({ image: undefined, brand: 'Newtech', model: 'NT-T-PFRD', name: 'Pec deck' })])
+    render(<GearSheet close={() => {}} />)
+    const [a, b] = host.querySelectorAll('a.gear-pic.ph')
+    expect(a.getAttribute('href')).toBe('https://maker.example/press')
+    expect(a.textContent).toContain('See it on the product page')
+    expect(b.getAttribute('href')).toBe('https://www.google.com/search?tbm=isch&q=Newtech%20NT-T-PFRD%20Pec%20deck')
+    expect(b.textContent).toContain('Search for photos')
+    expect(a.getAttribute('target')).toBe('_blank')
+  })
+
+  it('falls back to that link when a photo fails to load', () => {
     mocks.pending = proposal()
     render(<GearSheet close={() => {}} />)
     act(() => { host.querySelector('.gear-pic img').dispatchEvent(new Event('error')) })
-    expect(host.querySelector('.gear-pic.ph')).not.toBeNull()
+    expect(host.querySelector('a.gear-pic.ph')).not.toBeNull()
   })
 
   it('goes back to the form, filled in, when the machine is not listed', () => {

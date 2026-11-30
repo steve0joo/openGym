@@ -5924,9 +5924,10 @@ export default {
   "Why": "Почему",
   "Machines named “{0}”": "Тренажёры под названием «{0}»",
   "Muscles by grip": "Мышцы по хватам",
-  "No photo": "Нет фото",
   "See the other candidates": "Другие варианты",
   "The machine I mean isn’t here": "Моего тренажёра здесь нет",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Под одним названием бывают разные тренажёры, которые нагружают разные мышцы. Выбери тот, что в твоём зале.",
   "This is it": "Это он",
+  "Search for photos": "Найти фото",
+  "See it on the product page": "Открыть страницу товара",
 }

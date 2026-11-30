@@ -5940,9 +5940,10 @@ export default {
   "Why": "Warum",
   "Machines named “{0}”": "Maschinen namens „{0}“",
   "Muscles by grip": "Muskeln je Griff",
-  "No photo": "Kein Foto",
   "See the other candidates": "Andere Treffer ansehen",
   "The machine I mean isn’t here": "Meine Maschine ist nicht dabei",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Gleicher Name, aber verschiedene Maschinen trainieren verschiedene Muskeln. Wähl die aus deinem Gym.",
   "This is it": "Diese ist es",
+  "Search for photos": "Fotos suchen",
+  "See it on the product page": "Auf der Produktseite ansehen",
 }

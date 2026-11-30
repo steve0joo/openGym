@@ -400,9 +400,11 @@
 /* A photo, or the placeholder in its place. Product shots are on white, so the frame is white. */
 .gear-pic, .gear-hero { aspect-ratio: 4 / 3; background: #fff; display: grid; place-items: center; overflow: hidden; }
 .gear-pic img, .gear-hero img { width: 100%; height: 100%; object-fit: contain; display: block; }
-.gear-pic.ph, .gear-hero.ph { background: var(--surface-2); }
-.gear-ph { display: grid; justify-items: center; gap: 6px; color: var(--label-2); font-size: var(--fs-footnote); }
-.gear-ph svg { width: 48px; height: 48px; }
+/* No photo: a short band instead of an empty 4:3 box, and a tap opens the product page or a search. */
+.gear-pic.ph, .gear-hero.ph { aspect-ratio: auto; min-height: 64px; background: var(--surface-2); text-decoration: none; }
+.gear-ph { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--acc); font-size: var(--fs-subhead); font-weight: 500; padding: 18px 16px; }
+.gear-ph svg { width: 20px; height: 20px; flex: none; }
+.gear-ph svg:first-child { color: var(--label-2); width: 24px; height: 24px; }
 .gear-hero { margin: 14px -20px 0; }
 
 /* The candidates */

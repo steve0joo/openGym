@@ -5920,9 +5920,10 @@ export default {
   "Why": "क्यों",
   "Machines named “{0}”": "“{0}” नाम की मशीनें",
   "Muscles by grip": "ग्रिप के हिसाब से मांसपेशियाँ",
-  "No photo": "फ़ोटो नहीं",
   "See the other candidates": "बाकी विकल्प देखें",
   "The machine I mean isn’t here": "मेरी मशीन यहाँ नहीं है",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "एक ही नाम की अलग-अलग मशीनें अलग मांसपेशियों पर काम कर सकती हैं। अपने जिम वाली चुनें।",
   "This is it": "यही है",
+  "Search for photos": "फ़ोटो खोजें",
+  "See it on the product page": "प्रोडक्ट पेज पर देखें",
 }

@@ -5975,9 +5975,10 @@ export default {
   "Why": "لماذا",
   "Machines named “{0}”": "أجهزة باسم «{0}»",
   "Muscles by grip": "العضلات حسب القبضة",
-  "No photo": "لا توجد صورة",
   "See the other candidates": "عرض الخيارات الأخرى",
   "The machine I mean isn’t here": "الجهاز الذي أقصده ليس هنا",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "قد يدل الاسم نفسه على أجهزة مختلفة تعمل على عضلات مختلفة. اختر الجهاز الموجود في ناديك.",
   "This is it": "هذا هو",
+  "Search for photos": "البحث عن صور",
+  "See it on the product page": "عرضه في صفحة المنتج",
 }

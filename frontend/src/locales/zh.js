@@ -5920,9 +5920,10 @@ export default {
   "Why": "原因",
   "Machines named “{0}”": "名为“{0}”的器械",
   "Muscles by grip": "各握法的发力肌肉",
-  "No photo": "没有照片",
   "See the other candidates": "查看其他候选",
   "The machine I mean isn’t here": "没有我说的那台",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "同名的器械可能是不同的机器，练到的肌肉也不同。请选出你健身房里的那台。",
   "This is it": "就是这台",
+  "Search for photos": "搜索图片",
+  "See it on the product page": "在产品页面查看",
 }

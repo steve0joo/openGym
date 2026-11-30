@@ -5923,9 +5923,10 @@ export default {
   "Why": "Miért",
   "Machines named “{0}”": "„{0}” nevű gépek",
   "Muscles by grip": "Izmok fogásonként",
-  "No photo": "Nincs fotó",
   "See the other candidates": "A többi megtekintése",
   "The machine I mean isn’t here": "Az én gépem nincs itt",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "Ugyanaz a név különböző gépeket jelenthet, amelyek más izmokat dolgoztatnak. Válaszd ki a termedben lévőt.",
   "This is it": "Ez az",
+  "Search for photos": "Fotók keresése",
+  "See it on the product page": "Megtekintés a termékoldalon",
 }

@@ -5999,9 +5999,10 @@ export default {
   "Why": "কেন",
   "Machines named “{0}”": "“{0}” নামের মেশিন",
   "Muscles by grip": "গ্রিপ অনুযায়ী পেশি",
-  "No photo": "ছবি নেই",
   "See the other candidates": "অন্যগুলো দেখুন",
   "The machine I mean isn’t here": "আমার মেশিনটি এখানে নেই",
   "The same name can mean different machines that work different muscles. Pick the one in your gym.": "একই নামের আলাদা মেশিন আলাদা পেশিতে কাজ করতে পারে। আপনার জিমেরটি বেছে নিন।",
   "This is it": "এটাই",
+  "Search for photos": "ছবি খুঁজুন",
+  "See it on the product page": "পণ্যের পেজে দেখুন",
 }
