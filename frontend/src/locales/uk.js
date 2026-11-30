@@ -5894,4 +5894,22 @@ export default {
   "Preview on": "Попередній перегляд на",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "трохи коротше",
+  // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
+  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1 — м’яз, який працює найбільше. Зміни будь-яку частку, якщо відчуття на тренажері інші.",
+  "Anything else about it? (optional)": "Ще щось про нього? (необов’язково)",
+  "Brand (optional)": "Бренд (необов’язково)",
+  "Fairly sure": "Досить впевнено",
+  "Grips you use, separated by commas (optional)": "Хвати, якими користуєшся, через кому (необов’язково)",
+  "Looking the machine up…": "Шукаю тренажер…",
+  "Machine research": "Дослідження тренажера",
+  "Model (optional)": "Модель (необов’язково)",
+  "Not sure": "Невпевнено",
+  "Research a machine": "Дослідити тренажер",
+  "Research it": "Дослідити",
+  "Sure": "Впевнено",
+  "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Тренер знайде тренажер і скаже, які м’язи працюють за кожного хвату. Надсилається лише те, що ти тут напишеш, без твоїх тренувань.",
+  "The answer waits here and in the Coach.": "Відповідь чекатиме тут і в розділі тренера.",
+  "The demo can’t research machines.": "Демо не може досліджувати тренажери.",
+  "What is it? (e.g. seated chest press)": "Що це? (наприклад, жим від грудей сидячи)",
+  "the Coach finds which muscles each grip works": "Тренер з’ясує, які м’язи працюють за кожного хвату",
 }

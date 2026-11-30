@@ -4326,6 +4326,15 @@ export const PT_BR_OVERRIDES = {
   "iOS ends it after 8 hours, and a swipe removes it. It comes back with your next set.": "O iOS encerra depois de 8 horas, e um deslize remove. Volta com sua próxima série.",
   "Android Settings, Apps, openGym, Notifications.": "Configurações do Android, Apps, openGym, Notificações.",
   "Follows the main page. Switch this on to pick the details and buttons for this type yourself.": "Segue a página principal. Ative isto para escolher você mesmo os detalhes e os botões deste tipo.",
+  // --- Machine research (the `gear` job): pt-PT "tu" forms and "pega" made Brazilian ---
+  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1 é o músculo que mais trabalha. Altere qualquer parte que não corresponda ao que você sente na máquina.",
+  "Grips you use, separated by commas (optional)": "Pegadas que você usa, separadas por vírgulas (opcional)",
+  "Looking the machine up…": "Procurando a máquina…",
+  "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "O Coach procura a máquina e diz quais músculos cada pegada trabalha. Só é enviado o que você escreve aqui, não o seu treino.",
+  "The answer waits here and in the Coach.": "A resposta fica esperando aqui e no Coach.",
+  "What is it? (e.g. seated chest press)": "O que é? (ex.: supino sentado na máquina)",
+  "the Coach finds which muscles each grip works": "o Coach descobre quais músculos cada pegada trabalha",
+  "Fairly sure": "Bem certo",
 }
 
 export default { ...pt, ...PT_BR_OVERRIDES }

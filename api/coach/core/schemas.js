@@ -7,6 +7,8 @@
  * whether the contents are safe to act on. Fields that may hold any JSON value (`before`,
  * `after`) say so with a type union, which the grammar converter does support.
  */
+import { GEAR_SCHEMA } from './gear.js';
+
 const ANY = { type: ['number', 'string', 'boolean', 'object', 'array', 'null'] };
 const STR = { type: 'string' };
 const STRINGS = { type: 'array', items: { type: 'string' } };
@@ -194,4 +196,4 @@ export const ADAPT_SCHEMA = {
   required: ['coach_contract']
 };
 
-export const SCHEMAS = { review: REVIEW_SCHEMA, create: CREATE_SCHEMA, refine: CREATE_SCHEMA, debrief: DEBRIEF_SCHEMA, ask: ASK_SCHEMA, adapt: ADAPT_SCHEMA };
+export const SCHEMAS = { review: REVIEW_SCHEMA, create: CREATE_SCHEMA, refine: CREATE_SCHEMA, debrief: DEBRIEF_SCHEMA, ask: ASK_SCHEMA, adapt: ADAPT_SCHEMA, gear: GEAR_SCHEMA };

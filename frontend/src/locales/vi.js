@@ -5863,4 +5863,22 @@ export default {
   "Preview on": "Xem trước trên",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "ngắn hơn",
-};
+  // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
+  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1 là cơ làm việc nhiều nhất. Hãy đổi bất kỳ tỷ lệ nào không khớp với cảm giác của bạn trên máy.",
+  "Anything else about it? (optional)": "Còn gì khác về máy này không? (tùy chọn)",
+  "Brand (optional)": "Hãng (tùy chọn)",
+  "Fairly sure": "Khá chắc",
+  "Grips you use, separated by commas (optional)": "Các kiểu nắm bạn dùng, cách nhau bằng dấu phẩy (tùy chọn)",
+  "Looking the machine up…": "Đang tìm máy…",
+  "Machine research": "Tìm hiểu máy",
+  "Model (optional)": "Mẫu (tùy chọn)",
+  "Not sure": "Không chắc",
+  "Research a machine": "Tìm hiểu một máy",
+  "Research it": "Tìm hiểu",
+  "Sure": "Chắc chắn",
+  "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Coach tìm máy và cho biết mỗi kiểu nắm tác động cơ nào. Chỉ những gì bạn ghi ở đây được gửi đi, không gửi buổi tập của bạn.",
+  "The answer waits here and in the Coach.": "Câu trả lời chờ ở đây và trong Coach.",
+  "The demo can’t research machines.": "Bản demo không thể tìm hiểu máy.",
+  "What is it? (e.g. seated chest press)": "Đây là máy gì? (vd: đẩy ngực ngồi)",
+  "the Coach finds which muscles each grip works": "Coach tìm xem mỗi kiểu nắm tác động cơ nào",
+}

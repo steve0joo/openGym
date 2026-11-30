@@ -5897,4 +5897,22 @@ export default {
   "Preview on": "Vista previa en",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "un poco más corto",
+  // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
+  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1 es el músculo que más trabaja. Cambia cualquier proporción que no coincida con cómo sientes la máquina.",
+  "Anything else about it? (optional)": "¿Algo más sobre ella? (opcional)",
+  "Brand (optional)": "Marca (opcional)",
+  "Fairly sure": "Bastante seguro",
+  "Grips you use, separated by commas (optional)": "Agarres que usas, separados por comas (opcional)",
+  "Looking the machine up…": "Buscando la máquina…",
+  "Machine research": "Investigación de máquina",
+  "Model (optional)": "Modelo (opcional)",
+  "Not sure": "No seguro",
+  "Research a machine": "Investigar una máquina",
+  "Research it": "Investigar",
+  "Sure": "Seguro",
+  "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "El Coach busca la máquina y dice qué músculos trabaja cada agarre. Solo se envía lo que escribas aquí, no tu entrenamiento.",
+  "The answer waits here and in the Coach.": "La respuesta te espera aquí y en el Coach.",
+  "The demo can’t research machines.": "La demo no puede investigar máquinas.",
+  "What is it? (e.g. seated chest press)": "¿Qué es? (p. ej., press de pecho sentado)",
+  "the Coach finds which muscles each grip works": "el Coach averigua qué músculos trabaja cada agarre",
 }

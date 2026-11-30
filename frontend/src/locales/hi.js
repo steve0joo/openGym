@@ -5897,4 +5897,22 @@ export default {
   "Preview on": "प्रीव्यू यहां",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "थोड़ा छोटा",
+  // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
+  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1 वह मांसपेशी है जो सबसे ज़्यादा काम करती है। मशीन पर आपके अनुभव से मेल न खाने वाला कोई भी हिस्सा बदलें।",
+  "Anything else about it? (optional)": "इसके बारे में और कुछ? (वैकल्पिक)",
+  "Brand (optional)": "ब्रांड (वैकल्पिक)",
+  "Fairly sure": "काफ़ी पक्का",
+  "Grips you use, separated by commas (optional)": "आपकी ग्रिप, कॉमा से अलग करें (वैकल्पिक)",
+  "Looking the machine up…": "मशीन खोजी जा रही है…",
+  "Machine research": "मशीन रिसर्च",
+  "Model (optional)": "मॉडल (वैकल्पिक)",
+  "Not sure": "पक्का नहीं",
+  "Research a machine": "मशीन रिसर्च करें",
+  "Research it": "रिसर्च करें",
+  "Sure": "पक्का",
+  "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "कोच मशीन खोजकर बताता है कि हर ग्रिप कौन-सी मांसपेशियों पर काम करती है। सिर्फ़ यहाँ लिखी बात भेजी जाती है, आपकी ट्रेनिंग नहीं।",
+  "The answer waits here and in the Coach.": "जवाब यहाँ और कोच में आपका इंतज़ार करेगा।",
+  "The demo can’t research machines.": "डेमो मशीनें रिसर्च नहीं कर सकता।",
+  "What is it? (e.g. seated chest press)": "यह क्या है? (जैसे बैठकर चेस्ट प्रेस)",
+  "the Coach finds which muscles each grip works": "कोच पता लगाता है कि हर ग्रिप कौन-सी मांसपेशियों पर काम करती है",
 }

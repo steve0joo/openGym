@@ -5893,4 +5893,22 @@ export default {
   "Preview on": "Peržiūra",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "šiek tiek trumpiau",
+  // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
+  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1 yra labiausiai dirbantis raumuo. Pakeisk kiekvieną dalį, kuri neatitinka to, kaip jauti treniruoklį.",
+  "Anything else about it? (optional)": "Dar kas nors apie jį? (nebūtina)",
+  "Brand (optional)": "Gamintojas (nebūtina)",
+  "Fairly sure": "Gana tikra",
+  "Grips you use, separated by commas (optional)": "Naudojami suėmimai, atskirti kableliais (nebūtina)",
+  "Looking the machine up…": "Ieškoma treniruoklio…",
+  "Machine research": "Treniruoklio tyrimas",
+  "Model (optional)": "Modelis (nebūtina)",
+  "Not sure": "Netikra",
+  "Research a machine": "Ištirti treniruoklį",
+  "Research it": "Ištirti",
+  "Sure": "Tikra",
+  "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Treneris suranda treniruoklį ir pasako, kuriuos raumenis dirba kiekvienas suėmimas. Siunčiama tik tai, ką čia įrašai, ne tavo treniruotės.",
+  "The answer waits here and in the Coach.": "Atsakymas lauks čia ir Trenerio skiltyje.",
+  "The demo can’t research machines.": "Demonstracinė versija negali tirti treniruoklių.",
+  "What is it? (e.g. seated chest press)": "Kas tai? (pvz., sėdimas krūtinės spaudimas)",
+  "the Coach finds which muscles each grip works": "Treneris išsiaiškina, kuriuos raumenis dirba kiekvienas suėmimas",
 }

@@ -5897,4 +5897,22 @@ export default {
   "Preview on": "Önizleme yeri",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "biraz daha kısa",
+  // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
+  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1, en çok çalışan kas. Makinede hissettiğine uymayan her payı değiştir.",
+  "Anything else about it? (optional)": "Onunla ilgili başka bir şey? (isteğe bağlı)",
+  "Brand (optional)": "Marka (isteğe bağlı)",
+  "Fairly sure": "Oldukça emin",
+  "Grips you use, separated by commas (optional)": "Kullandığın tutuşlar, virgülle ayrılmış (isteğe bağlı)",
+  "Looking the machine up…": "Makine araştırılıyor…",
+  "Machine research": "Makine araştırması",
+  "Model (optional)": "Model (isteğe bağlı)",
+  "Not sure": "Emin değil",
+  "Research a machine": "Bir makineyi araştır",
+  "Research it": "Araştır",
+  "Sure": "Emin",
+  "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Koç makineyi araştırır ve her tutuşun hangi kasları çalıştırdığını söyler. Yalnızca buraya yazdıkların gönderilir, antrenmanların değil.",
+  "The answer waits here and in the Coach.": "Yanıt burada ve Koç’ta bekler.",
+  "The demo can’t research machines.": "Demo makine araştıramaz.",
+  "What is it? (e.g. seated chest press)": "Bu ne? (örn. oturarak göğüs press)",
+  "the Coach finds which muscles each grip works": "Koç her tutuşun hangi kasları çalıştırdığını bulur",
 }

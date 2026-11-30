@@ -6,6 +6,8 @@ import { Fragment, useDeferredValue, useEffect, useMemo, useRef, useState } from
 import { useStore } from './store/useStore.js'
 import { exView, exUnitPin, exUnitOf, exUnitTag, withExUnit, profileUnit, viewTarget, storedTarget, storedBar, viewEntry, viewRow, shownWeight } from './lib/ex-unit.js'
 import { useUI } from './store/useUI.js'
+import { DEMO } from './lib/demo.js'
+import { useCoachGate } from './lib/use-coach-gate.js'
 import { EXDB, EXIDX, BODYPARTS, isCardio, isBodyweightEq, allExercises, equipmentOf, byCategory, smOf, searchExercises, similarExercises, exOr, isAssisted, betterWeight, beatsWeight, isCustomEx } from './lib/exercises.js'
 import { activeProfile, exAvailable, ALL_EQUIPMENT, newProfile, profileEquipment, ACC_V, kitOf, knownKit } from './lib/equipment.js'
 import { MACHINE_EQ, profileMachines, machinesOf, machineFields, machinesSummary } from './lib/machine-kinds.js'
@@ -1880,6 +1882,10 @@ function CustomExForm({ existing, prefill, onDone, close }) {
       if (link) c.url = link; else delete c.url
     }
     if (existing) update(s => { const c = (s.customEx || []).find(x => x.id === id); if (c) {
+      // Shares saved with the muscles (a researched machine, lib/gear.js) describe those muscles:
+      // once the lifter picks others here, the old shares would still win, so they go.
+      const same = (x, y) => [...(x || [])].sort().join() === [...(y || [])].sort().join()
+      if (c.muscleWeights && !(same(c.primaries, prim) && same(c.secondaries, sm))) delete c.muscleWeights
       c.n = name; c.bp = bp; c.desc = d; c.tg = tg; c.sm = sm; c.muscleGroups = groups; c.primaries = prim; c.secondaries = sm; c.eq = eq
       c.mv = MUSCLE_MODEL
       extra(c)
@@ -2005,6 +2011,8 @@ function usageMap(st) {
 const SAME = '≈'
 function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCoach }) {
   const st = useStore(s => s.S)
+  // "Research a machine" (components/GearSheet.jsx) needs a Coach that can answer.
+  const coachGate = useCoachGate()
   const isSwap = !!like || title === t('Swap exercise') || title === t('Replace exercise') || title === 'Swap exercise' || title === 'Replace exercise'
   const quickIcon = actionIcon || (isSwap ? 'swap' : 'plus')
   const quickLabel = e => isSwap
@@ -2173,6 +2181,10 @@ function ExercisePicker({ onPick, title, close, like, actionIcon, backups, askCo
       {!special && <div className="item ex-new" {...tappable(() => customExSheet(null, ex => onPick(ex), q.trim()))}>
         <div className="thumb thumb-x"><Icon name="plusCircle" /></div>
         <div className="grow"><div className="tt">{t('Create your own exercise')}</div><div className="ss">{t('name + body part, and a photo or video if you like')}</div></div><Icon name="plus" className="chev" />
+      </div>}
+      {!special && coachGate.ok && !DEMO && <div className="item ex-new" {...tappable(() => import('./components/GearSheet.jsx').then(m => m.gearSheet(q.trim(), ex => onPick(ex))))}>
+        <div className="thumb thumb-x"><Icon name="sparkles" /></div>
+        <div className="grow"><div className="tt">{t('Research a machine')}</div><div className="ss">{t('the Coach finds which muscles each grip works')}</div></div><Icon name="chevronRight" className="chev" />
       </div>}
       {remaining.slice(0, shown).map(pickRow)}
       {f.length === 0 && !special && <div className="empty">{t('No matches. Try another search or equipment profile.')}</div>}

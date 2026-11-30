@@ -5897,4 +5897,22 @@ export default {
   "Preview on": "미리 볼 화면",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "조금 짧게",
+  // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
+  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1은 가장 많이 일하는 근육입니다. 실제 느낌과 다른 비중은 바꿔 주세요.",
+  "Anything else about it? (optional)": "그 밖에 알려 줄 것이 있나요? (선택)",
+  "Brand (optional)": "브랜드 (선택)",
+  "Fairly sure": "어느 정도 확실함",
+  "Grips you use, separated by commas (optional)": "쓰는 그립, 쉼표로 구분 (선택)",
+  "Looking the machine up…": "기구를 찾아보는 중…",
+  "Machine research": "기구 조사",
+  "Model (optional)": "모델 (선택)",
+  "Not sure": "확실하지 않음",
+  "Research a machine": "기구 조사하기",
+  "Research it": "조사하기",
+  "Sure": "확실함",
+  "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "코치가 기구를 찾아보고 그립마다 어떤 근육을 쓰는지 알려 줍니다. 여기 적은 내용만 보내고, 운동 기록은 보내지 않습니다.",
+  "The answer waits here and in the Coach.": "답은 여기와 코치 화면에서 기다립니다.",
+  "The demo can’t research machines.": "데모에서는 기구를 조사할 수 없습니다.",
+  "What is it? (e.g. seated chest press)": "어떤 기구인가요? (예: 시티드 체스트 프레스)",
+  "the Coach finds which muscles each grip works": "그립마다 어떤 근육을 쓰는지 코치가 찾아 줍니다",
 }

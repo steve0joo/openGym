@@ -5908,4 +5908,22 @@ export default {
   "Preview on": "ดูตัวอย่างบน",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "สั้นลงหน่อย",
+  // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
+  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1 คือกล้ามเนื้อที่ทำงานมากที่สุด เปลี่ยนสัดส่วนที่ไม่ตรงกับความรู้สึกของคุณบนเครื่อง",
+  "Anything else about it? (optional)": "มีอะไรอื่นเกี่ยวกับเครื่องนี้ไหม (ไม่บังคับ)",
+  "Brand (optional)": "แบรนด์ (ไม่บังคับ)",
+  "Fairly sure": "ค่อนข้างแน่ใจ",
+  "Grips you use, separated by commas (optional)": "ท่าจับที่ใช้ คั่นด้วยจุลภาค (ไม่บังคับ)",
+  "Looking the machine up…": "กำลังค้นหาเครื่อง…",
+  "Machine research": "ค้นคว้าเครื่อง",
+  "Model (optional)": "รุ่น (ไม่บังคับ)",
+  "Not sure": "ไม่แน่ใจ",
+  "Research a machine": "ค้นคว้าเครื่อง",
+  "Research it": "ค้นคว้า",
+  "Sure": "แน่ใจ",
+  "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "โค้ชจะค้นหาเครื่องและบอกว่าแต่ละท่าจับใช้กล้ามเนื้อใด ส่งไปเฉพาะสิ่งที่คุณเขียนที่นี่ ไม่ส่งข้อมูลการฝึกของคุณ",
+  "The answer waits here and in the Coach.": "คำตอบจะรออยู่ที่นี่และในโค้ช",
+  "The demo can’t research machines.": "เดโมค้นคว้าเครื่องไม่ได้",
+  "What is it? (e.g. seated chest press)": "เครื่องอะไร (เช่น เชสต์เพรสแบบนั่ง)",
+  "the Coach finds which muscles each grip works": "โค้ชหาว่าแต่ละท่าจับใช้กล้ามเนื้อใด",
 }

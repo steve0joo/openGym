@@ -5862,4 +5862,22 @@ export default {
   "Preview on": "Pratinjau di",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "sedikit lebih singkat",
-};
+  // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
+  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1 adalah otot yang paling banyak bekerja. Ubah porsi yang tidak sesuai dengan rasanya di mesin.",
+  "Anything else about it? (optional)": "Ada hal lain tentang mesin ini? (opsional)",
+  "Brand (optional)": "Merek (opsional)",
+  "Fairly sure": "Cukup yakin",
+  "Grips you use, separated by commas (optional)": "Grip yang kamu pakai, pisahkan dengan koma (opsional)",
+  "Looking the machine up…": "Mencari mesinnya…",
+  "Machine research": "Riset mesin",
+  "Model (optional)": "Model (opsional)",
+  "Not sure": "Tidak yakin",
+  "Research a machine": "Riset sebuah mesin",
+  "Research it": "Riset",
+  "Sure": "Yakin",
+  "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Coach mencari mesin itu dan memberi tahu otot mana yang dilatih tiap grip. Hanya yang kamu tulis di sini yang dikirim, bukan latihanmu.",
+  "The answer waits here and in the Coach.": "Jawabannya menunggu di sini dan di Coach.",
+  "The demo can’t research machines.": "Demo tidak bisa meriset mesin.",
+  "What is it? (e.g. seated chest press)": "Mesin apa ini? (mis. chest press duduk)",
+  "the Coach finds which muscles each grip works": "Coach mencari tahu otot mana yang dilatih tiap grip",
+}

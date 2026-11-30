@@ -5837,4 +5837,22 @@ export default {
   "Preview on": "Forhåndsvisning på",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "lidt kortere",
+  // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
+  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1 er den muskel, der arbejder mest. Ret alle andele, der ikke passer med, hvordan maskinen føles.",
+  "Anything else about it? (optional)": "Andet om den? (valgfrit)",
+  "Brand (optional)": "Mærke (valgfrit)",
+  "Fairly sure": "Ret sikker",
+  "Grips you use, separated by commas (optional)": "Greb du bruger, adskilt med komma (valgfrit)",
+  "Looking the machine up…": "Slår maskinen op…",
+  "Machine research": "Maskinresearch",
+  "Model (optional)": "Model (valgfrit)",
+  "Not sure": "Usikker",
+  "Research a machine": "Undersøg en maskine",
+  "Research it": "Undersøg",
+  "Sure": "Sikker",
+  "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Coachen slår maskinen op og fortæller, hvilke muskler hvert greb træner. Kun det, du skriver her, sendes, ikke din træning.",
+  "The answer waits here and in the Coach.": "Svaret venter her og i Coachen.",
+  "The demo can’t research machines.": "Demoen kan ikke undersøge maskiner.",
+  "What is it? (e.g. seated chest press)": "Hvad er det? (fx siddende brystpres)",
+  "the Coach finds which muscles each grip works": "Coachen finder, hvilke muskler hvert greb træner",
 }

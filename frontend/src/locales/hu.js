@@ -5900,4 +5900,22 @@ export default {
   "Preview on": "Előnézet itt",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "kicsit rövidebben",
+  // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
+  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "Az 1 a legtöbbet dolgozó izom. Módosíts minden arányt, ami nem egyezik azzal, ahogy a gépet érzed.",
+  "Anything else about it? (optional)": "Bármi más róla? (nem kötelező)",
+  "Brand (optional)": "Márka (nem kötelező)",
+  "Fairly sure": "Elég biztos",
+  "Grips you use, separated by commas (optional)": "Használt fogások, vesszővel elválasztva (nem kötelező)",
+  "Looking the machine up…": "A gép keresése…",
+  "Machine research": "Gépkutatás",
+  "Model (optional)": "Modell (nem kötelező)",
+  "Not sure": "Bizonytalan",
+  "Research a machine": "Gép kutatása",
+  "Research it": "Kutatás",
+  "Sure": "Biztos",
+  "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Az Edző megkeresi a gépet, és megmondja, melyik fogás mely izmokat dolgoztatja. Csak az megy el, amit itt megadsz, az edzéseid nem.",
+  "The answer waits here and in the Coach.": "A válasz itt és az Edzőnél vár.",
+  "The demo can’t research machines.": "A demó nem tud gépeket kutatni.",
+  "What is it? (e.g. seated chest press)": "Mi ez? (pl. ülő mellnyomó gép)",
+  "the Coach finds which muscles each grip works": "az Edző kideríti, melyik fogás mely izmokat dolgoztatja",
 }

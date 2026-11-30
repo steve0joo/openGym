@@ -13,6 +13,7 @@ import * as chatgptPlan from './chatgpt-plan.js';
 import { PROVIDER as CHATGPT } from './adapters/chatgpt.js';
 import { canDropPrivileges, privilegeRefusal } from './adapters/spawn.js';
 import { DATA_CATEGORIES } from './core/payload.js';
+import { cleanGearRequest } from './core/gear.js';
 import { validateBaseUrl, validateHeaders, baseUrlFor } from './core/providers.js';
 
 // Job failures the user sees, in the app's own voice. The raw provider detail never reaches
@@ -133,6 +134,19 @@ export function coachRoutes({ json, readBody, readSession, requireAdmin }) {
           vitals: body.vitals && typeof body.vitals === 'object' && !Array.isArray(body.vitals) ? body.vitals : null,
           routines: Array.isArray(body.routines) ? body.routines.slice(0, 8) : null
         });
+        json(res, 202, { job });
+      } catch (e) { failEnqueue(res, e); }
+    },
+
+    // Research a machine (the `gear` job, core/gear.js): which muscles it loads, grip by grip.
+    // Only the machine goes along; the answer waits to be read and saved on the device.
+    'POST /api/coach/gear': async (req, res) => {
+      const user = guard(req, res); if (!user) return;
+      const body = await readBody(req);
+      const request = cleanGearRequest(body.gear);
+      if (!request) return json(res, 400, { error: 'a machine name is required', code: 'invalid' });
+      try {
+        const job = jobs.enqueue(user.id, { kind: 'gear', lang: body.lang, gear: request });
         json(res, 202, { job });
       } catch (e) { failEnqueue(res, e); }
     },

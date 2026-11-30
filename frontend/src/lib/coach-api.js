@@ -128,6 +128,13 @@ const _requestAdapt = async ({ entry, reason, text } = {}) => {
   return DEMO ? (await demo()).demoAdapt(st, body) : LOCAL() ? (await local()).localAdapt(st, body) : api('/api/coach/adapt', { method: 'POST', body: JSON.stringify({ ...body, lang: getLang() }) })
 }
 export const requestAdapt = (...a) => asked(_requestAdapt)(...a).then(track)
+// Research a machine (the `gear` job, api/coach/core/gear.js): `{ name, brand?, model?, grips?, note? }`.
+// The demo has no web to search, so it says so instead of making muscles up.
+const _requestGear = async gear => {
+  if (DEMO) throw Object.assign(new Error(t('The demo can’t research machines.')), { code: 'invalid' })
+  return LOCAL() ? (await local()).localGear(S(), gear) : api('/api/coach/gear', { method: 'POST', body: JSON.stringify({ gear, lang: getLang() }) })
+}
+export const requestGear = (...a) => asked(_requestGear)(...a).then(track)
 // An automatic review, if one is due (lib/coach-schedule.js asks while the app is open). Only a
 // phone with its own key runs them here; a server runs its own on its tick. The data-sharing
 // question was asked when they were switched on, and nobody is there to ask it now: a "yes"

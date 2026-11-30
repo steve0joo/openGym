@@ -17,6 +17,7 @@ import { extractJSON, contractOK } from './parse.js';
 import { classifyFailure, redact } from './failure.js';
 import { validatePlan, validateReview, validateDebrief, validateAsk, validateAdapt } from './validate.js';
 import { isChangeList, changesOntoPlan } from './refine-changes.js';
+import { validateGear } from './gear.js';
 
 /**
  * One attempt: prompt → provider → parse → validate.
@@ -79,7 +80,9 @@ export async function attemptOnce({ adapter, cfg, kind, payload, model, timeoutM
   const answer = kind === 'create' && isChangeList(parsed.value)
     ? changesOntoPlan(payload.refine?.previous, parsed.value) || parsed.value
     : parsed.value;
-  const checked = kind === 'review'
+  const checked = kind === 'gear'
+    ? validateGear(parsed.value, payload.gear)
+    : kind === 'review'
     ? validateReview(parsed.value, payload.plan, { customIds, equipment, offered, noDumbbells, machines })
     : kind === 'debrief'
       ? validateDebrief(parsed.value)
@@ -97,7 +100,7 @@ export async function attemptOnce({ adapter, cfg, kind, payload, model, timeoutM
   if (checked.nochange) return { ok: true, nochange: true, reading: checked.reading };
   const result = checked.proposal || { bundle: checked.bundle, summary: checked.bundle.summary };
   // The pages a web-researched answer read, shown under it as links (coach-146).
-  const sources = kind === 'ask' && Array.isArray(r.sources) && r.sources.length ? { sources: r.sources.slice(0, 8) } : {};
+  const sources = (kind === 'ask' || kind === 'gear') && Array.isArray(r.sources) && r.sources.length ? { sources: r.sources.slice(0, 8) } : {};
   // An answer that turned into a plan or a change-set is pending as that kind, with its own card.
   return { ok: true, result: { ...result, ...sources }, ...(checked.kind && checked.kind !== kind ? { kind: checked.kind } : {}) };
 }

@@ -4164,6 +4164,60 @@ paths:
         '429': { $ref: '#/components/responses/CoachRefused' }
         '503': { $ref: '#/components/responses/CoachOff' }
 
+  /api/coach/gear:
+    post:
+      tags: [coach]
+      operationId: postCoachGear
+      summary: Ask the Coach to research a machine
+      description: |
+        Queues a `gear` job: one machine in the lifter's gym, and the grips they use on it. The
+        Coach looks it up (on the web, when the instance allows research and the provider can
+        search) and answers which muscles each grip loads, as a pending proposal of kind `gear`
+        with `summary`, `machine`, `confidence`, `variants` (each a `grip`, `label`, `bp`,
+        `weights` per muscle and `why`), `cautions` and the `sources` it read. Nothing is saved
+        by the server: the device turns the variants the lifter keeps into exercises of their
+        own and resolves the proposal. The payload carries the machine only, no training data.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [gear]
+              properties:
+                gear:
+                  type: object
+                  required: [name]
+                  properties:
+                    name:
+                      type: string
+                      description: What the machine is, in the lifter's words. Cut at 120 characters.
+                    brand:
+                      type: string
+                    model:
+                      type: string
+                    grips:
+                      type: array
+                      maxItems: 6
+                      items: { type: string }
+                      description: The grips or handle positions they use, each answered on its own.
+                    note:
+                      type: string
+                      description: Anything else about the machine. Cut at 400 characters.
+                lang:
+                  type: string
+                  pattern: '^[A-Za-z]{2,3}([-_][A-Za-z0-9]{2,8})?$'
+                  description: The language the app is showing, which the Coach answers in.
+      responses:
+        '202': { $ref: '#/components/responses/CoachJobQueued' }
+        '400':
+          description: No machine name in the body (`code` is `invalid`).
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/CoachRefused' }
+        '409': { $ref: '#/components/responses/CoachRefused' }
+        '429': { $ref: '#/components/responses/CoachRefused' }
+        '503': { $ref: '#/components/responses/CoachOff' }
+
   /api/coach/adapt:
     post:
       tags: [coach]

@@ -5863,4 +5863,22 @@ export default {
   "Preview on": "پیش‌نمایش روی",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "کمی کوتاه‌تر",
+  // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
+  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "۱ عضله‌ای است که بیشترین کار را می‌کند. هر سهمی را که با حس تو روی دستگاه جور نیست تغییر بده.",
+  "Anything else about it? (optional)": "چیز دیگری درباره‌اش هست؟ (اختیاری)",
+  "Brand (optional)": "برند (اختیاری)",
+  "Fairly sure": "تقریباً مطمئن",
+  "Grips you use, separated by commas (optional)": "گریپ‌هایی که استفاده می‌کنی، با ویرگول جدا شده (اختیاری)",
+  "Looking the machine up…": "در حال جست‌وجوی دستگاه…",
+  "Machine research": "بررسی دستگاه",
+  "Model (optional)": "مدل (اختیاری)",
+  "Not sure": "نامطمئن",
+  "Research a machine": "بررسی یک دستگاه",
+  "Research it": "بررسی کن",
+  "Sure": "مطمئن",
+  "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "مربی دستگاه را جست‌وجو می‌کند و می‌گوید هر گریپ کدام عضلات را درگیر می‌کند. فقط چیزی که اینجا می‌نویسی فرستاده می‌شود، نه تمرین‌هایت.",
+  "The answer waits here and in the Coach.": "پاسخ اینجا و در بخش مربی منتظرت است.",
+  "The demo can’t research machines.": "نسخهٔ نمایشی نمی‌تواند دستگاه‌ها را بررسی کند.",
+  "What is it? (e.g. seated chest press)": "این چیست؟ (مثلاً پرس سینه نشسته)",
+  "the Coach finds which muscles each grip works": "مربی پیدا می‌کند هر گریپ کدام عضلات را درگیر می‌کند",
 }

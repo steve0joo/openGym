@@ -243,7 +243,7 @@ export function enqueue(uid, opts) {
     id: crypto.randomBytes(8).toString('hex'),
     uid,
     forgetSeq: forgetSeq.get(uid) || 0,
-    kind: opts.kind,                                  // 'create' | 'review' | 'debrief' | 'ask' | 'adapt'
+    kind: opts.kind,                                  // 'create' | 'review' | 'debrief' | 'ask' | 'adapt' | 'gear'
     trigger: opts.trigger || 'manual',                // 'manual' | 'scheduled'
     workoutId: opts.workoutId ? String(opts.workoutId).slice(0, 40) : null,
     intake: opts.intake || null,
@@ -261,6 +261,8 @@ export function enqueue(uid, opts) {
     // proposal for this workout from one for a workout that has ended).
     focus: opts.kind === 'adapt' && opts.focus && typeof opts.focus === 'object' ? { entry: opts.focus.entry, reason: opts.focus.reason } : null,
     activeId: opts.kind === 'adapt' && typeof opts.activeId === 'string' ? opts.activeId.slice(0, 64) : null,
+    // The machine to research (core/gear.js cleanGearRequest bounds it again in the payload).
+    gear: opts.kind === 'gear' && opts.gear && typeof opts.gear === 'object' && !Array.isArray(opts.gear) ? opts.gear : null,
     lang: payloadLib.langTag(opts.lang),              // the language the app was showing (#303)
     state: 'queued',
     startedAt: Date.now()
@@ -373,7 +375,11 @@ async function execute(job) {
   const pendingCreate = job.refine ? readUser(job.uid).pending : null;
   // Web research: a chat question, with the owner allowing it, a provider that has a search tool,
   // and the person having switched it on for themselves.
-  const useWeb = job.kind === 'ask' && !!cfg.web && !!cfgStore.providerMeta(cfg).web && S.coach?.web === true;
+  // Researching a machine is a web search by its nature: asking for one is the person's yes, so
+  // their chat switch does not apply; the owner's switch and the provider still do.
+  const useWeb = job.kind === 'gear'
+    ? !!cfg.web && !!cfgStore.providerMeta(cfg).web
+    : job.kind === 'ask' && !!cfg.web && !!cfgStore.providerMeta(cfg).web && S.coach?.web === true;
   const payload = payloadLib.build(S, {
     handle: handleFor(job.uid),
     kind: job.kind,
@@ -386,6 +392,7 @@ async function execute(job) {
     focus: job.focus,
     vitals: job.vitals,
     routines: job.routines,
+    gear: job.gear,
     web: useWeb,
     // The app says which language it is in. A scheduled review has no app behind it: a profile
     // that never picked a language then gets the instance's DEFAULT_LANG, like its screens do.
@@ -439,7 +446,7 @@ async function execute(job) {
       ...(job.trigger === 'scheduled' ? { trigger: 'scheduled' } : {}),
       // A debrief names the session it read, so the card can show it after the fact.
       ...(job.kind === 'debrief' ? { workout: payloadLib.workoutMeta(S, job.workoutId) } : {}),
-      ...(kind === 'ask' || kind === 'adapt' ? { prev: waitingProposal(readUser(job.uid).pending) } : {}),
+      ...(kind === 'ask' || kind === 'adapt' || kind === 'gear' ? { prev: waitingProposal(readUser(job.uid).pending) } : {}),
       ...(kind !== job.kind ? { from: job.kind } : {}),
       ...(job.kind === 'adapt' ? { activeId: job.activeId, focus: payload.focus } : {}),
       ...attempt.result
@@ -463,7 +470,7 @@ export function resolvePending(uid, { accepted = [], rejected = [], dismissed = 
     accepted: accepted.length, rejected: rejected.length, at: Date.now()
   }].slice(-HISTORY_MAX);
   // A read answer gives back the proposal it was asked beside (core/pending.js).
-  const back = rec.pending.kind === 'ask' || rec.pending.kind === 'adapt' ? waitingProposal(rec.pending.prev) : null;
+  const back = rec.pending.kind === 'ask' || rec.pending.kind === 'adapt' || rec.pending.kind === 'gear' ? waitingProposal(rec.pending.prev) : null;
   writeUser(uid, { ...rec, pending: back, history });
   return { ok: true };
 }

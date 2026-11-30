@@ -120,6 +120,8 @@ export const localAsk = async (S, text, today, vitals, routines) => {
 }
 
 // An exercise of the running session, and why it needs a rethink (the `adapt` job).
+// Research a machine (the `gear` job): only the machine goes along.
+export const localGear = (S, gear) => start(S, 'gear', { gear })
 export const localAdapt = async (S, { today, entry, reason, text, activeId } = {}) => {
   const d = await loadCoachDevice()
   return start(S, 'adapt', {
@@ -160,7 +162,7 @@ const deviceZone = () => { try { return Intl.DateTimeFormat().resolvedOptions().
 // A read answer gives back the proposal it was asked beside, as the server does.
 export async function localResolve() {
   const d = await loadCoachDevice()
-  await saveCoachDevice({ pending: d.pending?.kind === 'ask' || d.pending?.kind === 'adapt' ? waitingProposal(d.pending.prev) : null })
+  await saveCoachDevice({ pending: d.pending?.kind === 'ask' || d.pending?.kind === 'adapt' || d.pending?.kind === 'gear' ? waitingProposal(d.pending.prev) : null })
   return { ok: true }
 }
 export async function localForget() { job = null; lastError = null; await saveCoachDevice({ pending: null, daily: null, reviewedAt: null }); return { ok: true } }
@@ -209,10 +211,11 @@ async function start(S, kind, opts) {
 async function run(S, kind, opts, d, adapter) {
   const key = await getApiKey()
   // Web research on a chat question, with a provider that can search and the person's switch on.
-  const useWeb = kind === 'ask' && !!HTTP_PROVIDERS[d.provider]?.web && S.coach?.web === true
+  // A machine's research is a search by its nature: asking for it is the yes (core/gear.js).
+  const useWeb = kind === 'gear' ? !!HTTP_PROVIDERS[d.provider]?.web : kind === 'ask' && !!HTTP_PROVIDERS[d.provider]?.web && S.coach?.web === true
   const payload = payloadLib.build(S, {
     handle: await handle(), kind, intake: opts.intake, note: opts.note, refine: opts.refine, previous: opts.previous, workoutId: opts.workoutId, today: opts.today, focus: opts.focus,
-    vitals: opts.vitals || null, web: useWeb, routines: opts.routines || null,
+    vitals: opts.vitals || null, web: useWeb, routines: opts.routines || null, gear: opts.gear || null,
     lang: getLang()   // what the app shows, which a profile that never picked a language does not store (#303)
   })
   const model = d.model || HTTP_PROVIDERS[d.provider].defaultModel
@@ -262,7 +265,7 @@ async function run(S, kind, opts, d, adapter) {
     id: job.id, kind: as, createdAt: Date.now(), expiresAt: Date.now() + PENDING_DAYS * 86400000,
     planHash: planHash(S), iteration: opts.iteration || 1,
     ...(kind === 'debrief' ? { workout: workoutMetaOf(S, opts.workoutId) } : {}),
-    ...(as === 'ask' || as === 'adapt' ? { prev: waitingProposal((await loadCoachDevice()).pending) } : {}),
+    ...(as === 'ask' || as === 'adapt' || as === 'gear' ? { prev: waitingProposal((await loadCoachDevice()).pending) } : {}),
     ...(as !== kind ? { from: kind } : {}),
     ...(kind === 'adapt' ? { activeId: opts.activeId || null, focus: payload.focus } : {}),
     ...attempt.result

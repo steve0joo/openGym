@@ -14,6 +14,7 @@ import { glyphStr } from './glyphs.js';
 import { LIBRARY, LIB_BY_ID, libraryHas, libraryName, librarySlice, swapSlice, isStretch, MAX_LIBRARY, ownsNoDumbbells, gymMachines } from './library.js';
 import { muscleLoad, gymOf, challengesOf, recordsOf, measurementsOf, healthOf, rotationOf } from './context.js';
 import { logIssues } from './log-issues.js';
+import { cleanGearRequest } from './gear.js';
 import { shareOf } from './categories.js';
 import { asksForBodyweight, cleanHits } from './routine-library.js';
 
@@ -608,7 +609,7 @@ export function workoutMeta(S, workoutId) {
  * an HMAC on its instance secret (api/coach/handle.js), the phone draws a random one once and
  * keeps it. Either way it is 16 characters and never the uid.
  */
-export const TASKS = ['create', 'review', 'debrief', 'ask', 'adapt'];
+export const TASKS = ['create', 'review', 'debrief', 'ask', 'adapt', 'gear'];
 // Why someone asks the Coach about an exercise in the middle of a workout (the `adapt` job).
 export const ADAPT_REASONS = ['pain', 'busy', 'short', 'great', 'tired', 'other'];
 export const ADAPT_RECENT = 3;
@@ -619,6 +620,21 @@ export function build(S, opts = {}) {
   const profile = opts.intake || coach.profile || null;
   // The one clock the payload reads, so a test can pin it.
   const now = Number.isFinite(opts.now) ? opts.now : Date.now();
+  // Researching a machine (core/gear.js): the machine and nothing else. No plan, no history, no
+  // body data; the question is about a leg press, not about the person on it.
+  if (opts.kind === 'gear') {
+    return {
+      coach_contract: CONTRACT,
+      task: 'gear',
+      meta: {
+        profile: opts.handle,
+        lang: langTag(opts.lang) || word(S.lang, 16) || 'en',
+        today: iso(new Date(now)),
+        ...(opts.web === true ? { web: true } : {})
+      },
+      gear: cleanGearRequest(opts.gear)
+    };
+  }
   const p = {
     coach_contract: CONTRACT,
     task: TASKS.includes(opts.kind) ? opts.kind : 'create',

@@ -5952,4 +5952,22 @@ export default {
   "Preview on": "المعاينة على",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "أقصر قليلًا",
+  // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
+  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1 هي العضلة التي تعمل أكثر. غيّر أي نسبة لا تطابق شعورك على الجهاز.",
+  "Anything else about it? (optional)": "أي شيء آخر عنه؟ (اختياري)",
+  "Brand (optional)": "العلامة التجارية (اختياري)",
+  "Fairly sure": "متأكد إلى حد ما",
+  "Grips you use, separated by commas (optional)": "القبضات التي تستخدمها، مفصولة بفواصل (اختياري)",
+  "Looking the machine up…": "جارٍ البحث عن الجهاز…",
+  "Machine research": "بحث عن جهاز",
+  "Model (optional)": "الطراز (اختياري)",
+  "Not sure": "غير متأكد",
+  "Research a machine": "ابحث عن جهاز",
+  "Research it": "ابحث",
+  "Sure": "متأكد",
+  "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "يبحث المدرب عن الجهاز ويخبرك بالعضلات التي تعمل مع كل قبضة. يُرسل فقط ما تكتبه هنا، وليس تمارينك.",
+  "The answer waits here and in the Coach.": "ينتظرك الرد هنا وفي المدرب.",
+  "The demo can’t research machines.": "لا يمكن للعرض التجريبي البحث عن الأجهزة.",
+  "What is it? (e.g. seated chest press)": "ما هو؟ (مثلاً: ضغط الصدر جالساً)",
+  "the Coach finds which muscles each grip works": "يكتشف المدرب العضلات التي تعمل مع كل قبضة",
 }

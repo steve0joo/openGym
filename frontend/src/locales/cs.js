@@ -5863,4 +5863,22 @@ export default {
   "Preview on": "Náhled na",
   // 1.4.5 UX round, P2: timed holds in the finish summary (next hold is shorter)
   "shorter": "kratší",
+  // --- Machine research (the `gear` job, components/GearSheet.jsx) ---
+  "1 is the muscle doing the most work. Change any share that does not match how the machine feels to you.": "1 je sval, který pracuje nejvíc. Změň každý podíl, který neodpovídá tomu, jak stroj cítíš.",
+  "Anything else about it? (optional)": "Ještě něco k němu? (volitelné)",
+  "Brand (optional)": "Značka (volitelné)",
+  "Fairly sure": "Docela jisté",
+  "Grips you use, separated by commas (optional)": "Úchopy, které používáš, oddělené čárkou (volitelné)",
+  "Looking the machine up…": "Hledám stroj…",
+  "Machine research": "Průzkum stroje",
+  "Model (optional)": "Model (volitelné)",
+  "Not sure": "Nejisté",
+  "Research a machine": "Prozkoumat stroj",
+  "Research it": "Prozkoumat",
+  "Sure": "Jisté",
+  "The Coach looks the machine up and says which muscles each grip works. Only what you tell it here is sent, not your training.": "Trenér stroj vyhledá a řekne, které svaly který úchop zapojuje. Posílá se jen to, co sem napíšeš, ne tvůj trénink.",
+  "The answer waits here and in the Coach.": "Odpověď počká tady a u Trenéra.",
+  "The demo can’t research machines.": "Demo nemůže zkoumat stroje.",
+  "What is it? (e.g. seated chest press)": "Co to je? (např. tlaky na hrudník vsedě)",
+  "the Coach finds which muscles each grip works": "Trenér zjistí, které svaly který úchop zapojuje",
 }
